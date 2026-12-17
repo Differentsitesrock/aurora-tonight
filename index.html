@@ -29,6 +29,17 @@ h2{font-size:28px;margin:0 0 6px}
 .tour{background:var(--band)}.tour .p{color:var(--dim)}
 footer{padding:30px 0;color:var(--dim);font-size:14px}
 .note{font-size:13px;color:var(--dim)}
+.au{transform-box:fill-box;transform-origin:center;animation:sway 14s ease-in-out infinite alternate}
+.au2{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes sway{0%{transform:translateX(-4%) scaleY(.9);opacity:.65}50%{opacity:1}100%{transform:translateX(4%) scaleY(1.12);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.au{animation:none}}
+.kp{font:inherit;color:var(--a);background:none;border:0;border-bottom:1px dashed var(--a);padding:0;cursor:pointer}
+dialog{background:var(--band);color:var(--ink);border:0;border-radius:16px;padding:24px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:#000a}
+.sc{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 12px;margin:14px 0}
+.sc b{text-align:center;border-radius:6px;padding:2px 0;color:#06231a}
+.sc .on{outline:2px solid var(--ink)}
+.x{float:right;font:inherit;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 @media(max-width:600px){.row{grid-template-columns:6.5em minmax(0,1fr) 4.5em;font-size:15px}.hero{min-height:380px}}
 </style></head><body>
 <div class="w"><nav><b>Aurora Tonight Norway</b><a href="#places">Places</a><a href="#outlook">Next nights</a><a href="#tours">Tours</a><a href="#guide">Guide</a></nav></div>
@@ -37,14 +48,14 @@ footer{padding:30px 0;color:var(--dim);font-size:14px}
 <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cff" stop-opacity="0"/><stop offset=".45" stop-color="#5cf2a6" stop-opacity=".75"/><stop offset="1" stop-color="#5cf2a6" stop-opacity="0"/></linearGradient>
 <filter id="f"><feGaussianBlur stdDeviation="14"/></filter></defs>
 <rect width="1200" height="440" fill="url(#s)"/>
-<path d="M-50 230C150 90 330 200 520 120S880 40 1250 150L1250 260C900 170 700 250 520 230S180 210-50 330Z" fill="url(#g)" filter="url(#f)"/>
-<path d="M200 200C400 140 560 220 760 150S1050 110 1250 190L1250 230C1000 170 850 250 700 230S400 200 200 250Z" fill="url(#g)" opacity=".6" filter="url(#f)"/>
+<path class="au" d="M-50 230C150 90 330 200 520 120S880 40 1250 150L1250 260C900 170 700 250 520 230S180 210-50 330Z" fill="url(#g)" filter="url(#f)"/>
+<path class="au au2" d="M200 200C400 140 560 220 760 150S1050 110 1250 190L1250 230C1000 170 850 250 700 230S400 200 200 250Z" fill="url(#g)" opacity=".6" filter="url(#f)"/>
 <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.2"/><circle cx="300" cy="40" r="1"/><circle cx="640" cy="70" r="1.4"/><circle cx="880" cy="30" r="1"/><circle cx="1100" cy="80" r="1.2"/><circle cx="460" cy="20" r="1"/></g>
 <path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#060c16"/>
 </svg>
 <div class="w t"><p class="k">Thursday 17 December · updated 10:00</p>
 <h1>Tonight's best bet: Alta</h1>
-<p><span class="pill">High chance</span> &nbsp;Clear skies after 20:00 and strong activity (Kp 4).</p>
+<p><span class="pill">High chance</span> &nbsp;Clear skies after 20:00 and strong activity (<button class="kp" id="kpb">Kp 4</button>).</p>
 <a class="cta" href="#tours">See aurora tours from Alta</a></div></div>
 
 <section id="places"><div class="w"><h2>Chances tonight by place</h2><p class="k">Aurora activity combined with cloud cover, 18:00–02:00.</p>
@@ -56,6 +67,7 @@ footer{padding:30px 0;color:var(--dim);font-size:14px}
 <p class="note">We may earn a commission from bookings.</p></div></section>
 
 <section id="guide" class="alt"><div class="w"><h2>New to the northern lights?</h2><div class="cards" id="guides"></div></div></section>
+<dialog id="kpd"><button class="x" id="kpx">Close</button><h2>The Kp scale</h2><p class="k">How strong the northern lights are, from 0 to 9. Up here in Northern Norway, you are right under the aurora, so even low numbers can give a show.</p><div class="sc" id="sc"></div><p class="note">Clear skies and darkness matter as much as Kp.</p></dialog>
 <footer><div class="w">Aurora data: NOAA SWPC. Weather data: MET Norway (CC BY 4.0).</div></footer>
 <script>{
 const col=s=>s>=60?'var(--a)':s>=35?'var(--mid)':'var(--low)',lab=s=>s>=60?'High':s>=35?'Medium':'Low';
@@ -65,6 +77,10 @@ const N=[['Tonight','Alta',82],['Friday','Tromsø',64],['Saturday','Lofoten',41]
 document.getElementById('nights').innerHTML=N.map(([d,p,s])=>`<div class="c"><p class="k">${d}</p><h3>${p}</h3><div class="big" style="color:${col(s)}">${lab(s)}</div></div>`).join('');
 const T=[['Aurora chase by minibus','Tromsø · 6–7 hours','from 1,690 kr'],['Small-group photo tour','Alta · 4 hours','from 1,450 kr'],['Northern lights by snowmobile','Kirkenes · 3 hours','from 2,300 kr']];
 document.getElementById('tourlist').innerHTML=T.map(([n,m,p])=>`<div class="c tour"><h3>${n}</h3><p class="k">${m}</p><p class="p">${p}</p><a href="#">View tour</a></div>`).join('');
+const K=[[0,'Quiet. Faint glow possible on the horizon.'],[1,'Weak. Pale arcs on a dark, clear night.'],[2,'Fair. Often visible from Tromsø and Alta.'],[3,'Good. Clear arcs overhead, some movement.'],[4,'Strong. Bright, moving curtains likely.'],[5,'Storm (G1). Colours and fast motion, visible across Norway.'],[6,'Strong storm. Rare. Seen far south in Europe.'],[7,'Severe storm. A few times per decade.'],[8,'Extreme.'],[9,'Extreme. Seen from southern Europe.']];
+const now=4,sc=document.getElementById('sc'),d=document.getElementById('kpd');
+sc.innerHTML=K.map(([k,t])=>`<b class="${k==now?'on':''}" style="background:${col(k>=4?80:k>=2?50:10)}">${k}</b><span>${k==now?'<strong>Tonight: </strong>':''}${t}</span>`).join('');
+document.getElementById('kpb').onclick=()=>d.showModal();document.getElementById('kpx').onclick=()=>d.close();
 const G=[['What does Kp mean?','A scale from 0 to 9 for aurora activity. In Northern Norway, Kp 2–3 is often enough.'],['Best time to look','Between 21:00 and 01:00, from September to March.'],['Photos with your phone','Use night mode, rest the phone on something steady, and turn off flash.']];
 document.getElementById('guides').innerHTML=G.map(([h,t])=>`<div class="c"><h3>${h}</h3><p>${t}</p></div>`).join('');
 }</script></body></html>
