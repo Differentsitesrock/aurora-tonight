@@ -64,6 +64,15 @@ dialog::backdrop{background:#000a}
 .mon div{padding:12px 0;border-radius:8px;background:#ffffff10;color:var(--dim)}
 .mon .y{background:var(--a);color:#06231a;font-weight:600}.mon .m{background:#5cf2a655;color:var(--ink)}
 details{border-bottom:1px solid #ffffff14;padding:12px 0}summary{cursor:pointer;font-weight:600}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.bk .c{background:var(--band);border:2px solid var(--a);display:flex;flex-direction:column;gap:6px}
+.bk .c.t2{border-color:var(--mid)}
+.btn{display:inline-block;background:var(--a);color:#06231a;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none;text-align:center;margin-top:8px}
+.btn.s{background:transparent;color:var(--ink);border:1px solid #ffffff40}
+.grid td a{color:inherit;text-decoration:none;display:block}.grid td small{display:block;font-weight:400;font-size:12px}
+.bar2{position:sticky;bottom:0;z-index:5;background:#050b15ee;border-top:1px solid #5cf2a655;backdrop-filter:blur(6px)}
+.bar2 .w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar2 .btn{margin:0;padding:10px 16px}
 .new{display:inline-block;font-size:12px;background:var(--b);color:#fff;border-radius:99px;padding:2px 10px;vertical-align:middle;margin-left:8px;font-weight:600}
 </style></head><body>
 <div class="w"><nav><b>Aurora Tonight Norway</b><a href="#grid">Where &amp; when</a><a href="#map">Map</a><a href="#tours">Tours</a><a href="#guide">Guide</a></nav></div>
@@ -84,13 +93,14 @@ details{border-bottom:1px solid #ffffff14;padding:12px 0}summary{cursor:pointer;
 <div class="w t"><p class="k">Thursday 17 December · updated 15:00</p>
 <h1>Tonight's best bet: Alta</h1>
 <div class="stats"><div><strong style="color:var(--a)">High</strong>chance</div><div><strong>Kp 4</strong><button class="kp">what's this?</button></div><div><strong>10%</strong>cloud at 22:00</div><div><strong>21–01</strong>best hours</div></div>
-<a class="cta" href="#tours">See aurora tours from Alta</a></div></div>
+<a class="btn" href="#tours">Book an aurora tour in Alta tonight</a> <a class="cta" href="#grid" style="margin-left:8px">Plan the next nights</a></div></div>
+<section><div class="w"><h2>Book where the lights will be <span class="new">New</span></h2><p class="k">Tours fill up on good nights. These are the best bets right now.</p><div class="bk"><div class="c"><p class="k">Tonight · High chance</p><h3 style="font-size:24px">Alta</h3><p style="margin:0">Clear from 20:00, Kp 4. Small-group chases leave around 19:00–20:00.</p><a class="btn" href="#">See tonight's tours in Alta</a></div><div class="c t2"><p class="k">Tomorrow · High chance</p><h3 style="font-size:24px">Tromsø</h3><p style="margin:0">Skies clear over Tromsø on Friday. Book a day ahead for the best choice.</p><a class="btn" href="#">Book tomorrow's tours in Tromsø</a></div><div class="c t2" style="border-color:#ffffff30"><p class="k">Not in the north yet?</p><h3 style="font-size:24px">Stay near the lights</h3><p style="margin:0">Hotels in Alta and Tromsø with dark skies nearby.</p><a class="btn s" href="#">Find places to stay</a></div></div><p class="note">We may earn a commission from bookings, at no extra cost to you.</p></div></section>
 
 <section><div class="w"><h2>Tonight in plain words <span class="new">New</span></h2>
-<div class="take"><p style="margin:0">Activity is <b>strong tonight</b> (Kp 4), so the lights can be bright. The coast from Lofoten to Tromsø is cloudy, but <b>Alta and Kirkenes clear up after 20:00</b>. If you are in Tromsø, a tour heading east towards Lyngen or Finnmark gives the best odds. Tomorrow looks better for Tromsø.</p></div>
+<div class="take"><p style="margin:0">Activity is <b>strong tonight</b> (Kp 4), so the lights can be bright. The coast from Lofoten to Tromsø is cloudy, but <b>Alta and Kirkenes clear up after 20:00</b>. If you are in Tromsø, a tour heading east towards Lyngen or Finnmark gives the best odds. Tomorrow looks better for Tromsø.</p><a class="btn" href="#">Book a tour heading east tonight</a></div>
 <p class="note">Written automatically from the forecast every hour. Idea from snow and surf forecast sites, which add a short human-style summary.</p></div></section>
 
-<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights <span class="new">New</span></h2><p class="k">Each square is one place on one night. Plan your trip at a glance.</p>
+<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights <span class="new">New</span></h2><p class="k">Each square is one place on one night. Tap a green or yellow square to see tours for that night.</p>
 <div class="scroll"><table class="grid" id="tg"></table></div>
 <p class="note">Idea from surf forecast sites that colour each day by quality.</p></div></section>
 
@@ -110,12 +120,13 @@ details{border-bottom:1px solid #ffffff14;padding:12px 0}summary{cursor:pointer;
 <details><summary>Do I need a tour?</summary><p>Not always, but guides chase clear skies by car, which often makes the difference on cloudy nights.</p></details>
 <details><summary>What does Kp mean?</summary><p>A 0 to 9 scale of aurora activity. In Northern Norway, Kp 2 is often enough.</p></details>
 <p class="note">Answers to real search questions help Google send visitors.</p></div></section>
+<div class="bar2"><div class="w"><span><b>Best tonight: Alta</b> · High chance</span><a class="btn" href="#">Book a tour</a></div></div>
 <footer><div class="w">Sample data for this sketch. Aurora data: NOAA SWPC. Weather data: MET Norway (CC BY 4.0).</div></footer>
 <script>{
 const col=s=>s>=60?'var(--a)':s>=35?'var(--mid)':'var(--low)',lab=s=>s>=60?'High':s>=35?'Medium':'Low';
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('sky').pauseAnimations();
 const G=[['Alta',[82,55,30]],['Kirkenes',[71,40,22]],['Lyngen',[55,68,35]],['Tromsø',[38,74,41]],['Senja',[30,62,48]],['Narvik',[22,45,57]],['Lofoten',[15,28,63]],['Bodø',[10,20,52]]];
-document.getElementById('tg').innerHTML='<tr><th></th><th>Tonight</th><th>Fri</th><th>Sat</th></tr>'+G.map(([n,v])=>`<tr><td class="n">${n}</td>${v.map(s=>`<td style="background:${col(s)}">${lab(s)}</td>`).join('')}</tr>`).join('');
+document.getElementById('tg').innerHTML='<tr><th></th><th>Tonight</th><th>Fri</th><th>Sat</th></tr>'+G.map(([n,v])=>`<tr><td class="n">${n}</td>${v.map(s=>`<td style="background:${col(s)}">${s>=35?`<a href="#">${lab(s)}<small>Book →</small></a>`:lab(s)}</td>`).join('')}</tr>`).join('');
 const H=['17','18','19','20','21','22','23','00','01','02','03'],C=[90,80,60,30,15,10,10,20,35,60,80],S=[5,10,25,55,75,82,80,70,55,30,10];
 document.getElementById('hg').innerHTML='<span></span>'+H.map(h=>`<span>${h}</span>`).join('')+'<span>Cloud</span>'+C.map(c=>`<i style="background:rgba(160,180,205,${c/100})"></i>`).join('')+'<span>Chance</span>'+S.map(s=>`<i style="background:${col(s)};opacity:${.35+s/150}"></i>`).join('');
 const K=[2,2.3,3,3.7,4.3,4,3.3,2.7,2,2.3,2.7,3,3.3,3,2.7,2.3,2,1.7,2,2.3,2.7,2.3,2,1.7];
