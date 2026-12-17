@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora Tonight Norway</title>
+<meta name="claude:search" content="A design sketch for a northern lights forecast website for tourists in Northern Norway. It ranks places by tonight's aurora chance, combining aurora activity and cloud cover, with a three-night outlook and aurora tour suggestions. Dark night-sky look with green aurora accents, like a weather forecast page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--band:#101b2e;--ink:#eef3f8;--dim:#9fb0c4;--a:#5cf2a6;--b:#8a7cff;--mid:#f2c94c;--low:#5b6b80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--a)}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+nav{display:flex;gap:20px;align-items:center;padding:16px 0;flex-wrap:wrap}
+nav b{font-size:19px;margin-right:auto}nav a{color:var(--dim);text-decoration:none}
+.hero{position:relative;min-height:440px;display:grid;align-items:end;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;padding:0 0 36px}
+.k{color:var(--dim);margin:0}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:6px 0 12px}
+.pill{display:inline-block;background:var(--a);color:#06231a;font-weight:700;padding:4px 12px;border-radius:99px}
+.cta{display:inline-block;margin-top:16px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none}
+section{padding:40px 0}section.alt{background:var(--band)}
+h2{font-size:28px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}
+.bar{height:14px;border-radius:7px;background:#ffffff12}.bar i{display:block;height:100%;border-radius:7px}
+.row small{color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.c{background:var(--bg);border-radius:14px;padding:18px}
+.c h3{margin:0 0 4px;font-size:18px}.big{font-size:36px;font-weight:700;line-height:1.1}
+.tour{background:var(--band)}.tour .p{color:var(--dim)}
+footer{padding:30px 0;color:var(--dim);font-size:14px}
+.note{font-size:13px;color:var(--dim)}
+@media(max-width:600px){.row{grid-template-columns:6.5em minmax(0,1fr) 4.5em;font-size:15px}.hero{min-height:380px}}
+</style></head><body>
+<div class="w"><nav><b>Aurora Tonight Norway</b><a href="#places">Places</a><a href="#outlook">Next nights</a><a href="#tours">Tours</a><a href="#guide">Guide</a></nav></div>
+<div class="hero"><svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#14243d"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cff" stop-opacity="0"/><stop offset=".45" stop-color="#5cf2a6" stop-opacity=".75"/><stop offset="1" stop-color="#5cf2a6" stop-opacity="0"/></linearGradient>
+<filter id="f"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<rect width="1200" height="440" fill="url(#s)"/>
+<path d="M-50 230C150 90 330 200 520 120S880 40 1250 150L1250 260C900 170 700 250 520 230S180 210-50 330Z" fill="url(#g)" filter="url(#f)"/>
+<path d="M200 200C400 140 560 220 760 150S1050 110 1250 190L1250 230C1000 170 850 250 700 230S400 200 200 250Z" fill="url(#g)" opacity=".6" filter="url(#f)"/>
+<g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.2"/><circle cx="300" cy="40" r="1"/><circle cx="640" cy="70" r="1.4"/><circle cx="880" cy="30" r="1"/><circle cx="1100" cy="80" r="1.2"/><circle cx="460" cy="20" r="1"/></g>
+<path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#060c16"/>
+</svg>
+<div class="w t"><p class="k">Thursday 17 December · updated 10:00</p>
+<h1>Tonight's best bet: Alta</h1>
+<p><span class="pill">High chance</span> &nbsp;Clear skies after 20:00 and strong activity (Kp 4).</p>
+<a class="cta" href="#tours">See aurora tours from Alta</a></div></div>
+
+<section id="places"><div class="w"><h2>Chances tonight by place</h2><p class="k">Aurora activity combined with cloud cover, 18:00–02:00.</p>
+<div id="list"></div><p class="note">Sample data for this sketch.</p></div></section>
+
+<section id="outlook" class="alt"><div class="w"><h2>Next three nights</h2><p class="k">Best place each night.</p><div class="cards" id="nights"></div></div></section>
+
+<section id="tours"><div class="w"><h2>Aurora tours worth booking</h2><p class="k">Guides drive you to wherever the sky is clear. Booking through us costs you nothing extra.</p><div class="cards" id="tourlist"></div>
+<p class="note">We may earn a commission from bookings.</p></div></section>
+
+<section id="guide" class="alt"><div class="w"><h2>New to the northern lights?</h2><div class="cards" id="guides"></div></div></section>
+<footer><div class="w">Aurora data: NOAA SWPC. Weather data: MET Norway (CC BY 4.0).</div></footer>
+<script>{
+const col=s=>s>=60?'var(--a)':s>=35?'var(--mid)':'var(--low)',lab=s=>s>=60?'High':s>=35?'Medium':'Low';
+const P=[['Alta',82,'Clear'],['Kirkenes',71,'Mostly clear'],['Lyngen',55,'Some cloud'],['Tromsø',48,'Clouds clear late'],['Senja',37,'Cloudy until 23:00'],['Narvik',22,'Cloudy'],['Lofoten',15,'Overcast'],['Bodø',10,'Rain']];
+document.getElementById('list').innerHTML=P.map(([n,s,w])=>`<div class="row"><b>${n}</b><div class="bar"><i style="width:${s}%;background:${col(s)}"></i></div><span>${lab(s)}<br><small>${w}</small></span></div>`).join('');
+const N=[['Tonight','Alta',82],['Friday','Tromsø',64],['Saturday','Lofoten',41]];
+document.getElementById('nights').innerHTML=N.map(([d,p,s])=>`<div class="c"><p class="k">${d}</p><h3>${p}</h3><div class="big" style="color:${col(s)}">${lab(s)}</div></div>`).join('');
+const T=[['Aurora chase by minibus','Tromsø · 6–7 hours','from 1,690 kr'],['Small-group photo tour','Alta · 4 hours','from 1,450 kr'],['Northern lights by snowmobile','Kirkenes · 3 hours','from 2,300 kr']];
+document.getElementById('tourlist').innerHTML=T.map(([n,m,p])=>`<div class="c tour"><h3>${n}</h3><p class="k">${m}</p><p class="p">${p}</p><a href="#">View tour</a></div>`).join('');
+const G=[['What does Kp mean?','A scale from 0 to 9 for aurora activity. In Northern Norway, Kp 2–3 is often enough.'],['Best time to look','Between 21:00 and 01:00, from September to March.'],['Photos with your phone','Use night mode, rest the phone on something steady, and turn off flash.']];
+document.getElementById('guides').innerHTML=G.map(([h,t])=>`<div class="c"><h3>${h}</h3><p>${t}</p></div>`).join('');
+}</script></body></html>
