@@ -94,7 +94,7 @@ def score_place(place, kp, clouds, day):
     best = max(hours, key=lambda h: h["score"])
     avg_cloud = round(sum(h["cloud"] for h in hours) / len(hours))
     return {"score": best["score"], "label": label(best["score"]), "best_time": best["t"],
-            "kp": max(h["kp"] for h in hours), "cloud": avg_cloud, "sky": sky_text(avg_cloud), "hours": hours}
+            "kp": max(h["kp"] for h in hours), "cloud": avg_cloud, "sky": sky_text(best["cloud"]), "hours": hours}
 
 
 def build_forecast():
