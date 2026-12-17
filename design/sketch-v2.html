@@ -13,7 +13,8 @@ nav{display:flex;gap:20px;align-items:center;padding:16px 0;flex-wrap:wrap}
 nav b{font-size:19px;margin-right:auto}nav a{color:var(--dim);text-decoration:none}
 .hero{position:relative;min-height:440px;display:grid;align-items:end;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .t{position:relative;padding:0 0 36px}
+.hero .t{position:relative;padding:0 0 36px;text-shadow:0 1px 12px #050b15,0 0 2px #050b15}
+.hero .k{color:#c9d6e6}
 .k{color:var(--dim);margin:0}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:6px 0 12px}
 .pill{display:inline-block;background:var(--a);color:#06231a;font-weight:700;padding:4px 12px;border-radius:99px}
@@ -71,14 +72,14 @@ details{border-bottom:1px solid #ffffff14;padding:12px 0}summary{cursor:pointer;
 <linearGradient id="cur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cff" stop-opacity="0"/><stop offset=".35" stop-color="#8a7cff" stop-opacity=".35"/><stop offset=".75" stop-color="#5cf2a6" stop-opacity=".9"/><stop offset="1" stop-color="#5cf2a6" stop-opacity="0"/></linearGradient>
 <pattern id="rays" width="14" height="440" patternUnits="userSpaceOnUse"><rect width="5" height="440" fill="#fff" opacity=".22"/><rect x="8" width="2" height="440" fill="#fff" opacity=".12"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="14 0" dur="2.2s" repeatCount="indefinite"/></pattern>
 <mask id="mk"><rect width="1200" height="440" fill="url(#rays)"/></mask>
-<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#050b15" stop-opacity="0"/><stop offset=".7" stop-color="#050b15" stop-opacity=".82"/><stop offset="1" stop-color="#050b15" stop-opacity=".95"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <rect width="1200" height="440" fill="url(#s)"/>
 <g fill="#fff" opacity=".7"><circle cx="90" cy="40" r="1.2"/><circle cx="300" cy="28" r="1"/><circle cx="640" cy="50" r="1.4"/><circle cx="880" cy="22" r="1"/><circle cx="1100" cy="60" r="1.2"/><circle cx="460" cy="14" r="1"/><circle cx="1010" cy="120" r=".9"/><circle cx="200" cy="110" r=".9"/></g>
 <g filter="url(#soft)">
-<path fill="url(#cur)" opacity=".9" d="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"><animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z;M-40 90C220 130 420 30 640 90S1000 120 1240 50L1240 230C1000 280 800 200 620 260S240 280-40 240Z;M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"/></path>
+<path fill="url(#cur)" opacity=".75" d="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"><animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z;M-40 90C220 130 420 30 640 90S1000 120 1240 50L1240 230C1000 280 800 200 620 260S240 280-40 240Z;M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"/></path>
 <path fill="url(#cur)" mask="url(#mk)" d="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"><animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z;M-40 90C220 130 420 30 640 90S1000 120 1240 50L1240 230C1000 280 800 200 620 260S240 280-40 240Z;M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"/></path>
 <path fill="url(#cur)" opacity=".5" d="M300 120C500 70 700 150 900 100S1150 90 1240 130L1240 220C1100 190 950 250 800 230S450 200 300 250Z"><animate attributeName="opacity" values=".25;.6;.25" dur="9s" repeatCount="indefinite"/></path></g>
-<path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#050b15"/>
+<rect width="1200" height="440" fill="url(#scr)"/><path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#050b15"/>
 </svg>
 <div class="w t"><p class="k">Thursday 17 December · updated 15:00</p>
 <h1>Tonight's best bet: Alta</h1>
