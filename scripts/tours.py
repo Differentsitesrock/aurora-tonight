@@ -1,0 +1,105 @@
+"""Real tours from the Viator Partner API (affiliate, basic access).
+
+Needs env VIATOR_API_KEY (GitHub secret). Without it, or on any error, returns {} and
+the site falls back to plain search links + the GetYourGuide widget.
+FIXTURES=<dir> reads <dir>/viator-<slug>.json instead of calling the API.
+"""
+import json, os, sys, urllib.request
+from places import AFFILIATE
+
+API = "https://api.viator.com/partner/search/freetext"
+KEY = os.environ.get("VIATOR_API_KEY", "").strip()
+FIXTURES = os.environ.get("FIXTURES")
+
+
+def _img(product):
+    best = None
+    for im in product.get("images") or []:
+        for v in im.get("variants") or []:
+            w = v.get("width") or 0
+            if 400 <= w <= 800 and (best is None or w > best[0]):
+                best = (w, v.get("url"))
+        if best:
+            break
+    if not best:
+        for im in product.get("images") or []:
+            vs = im.get("variants") or []
+            if vs:
+                return vs[-1].get("url")
+    return best[1] if best else None
+
+
+def _duration(d):
+    d = d or {}
+    m = d.get("fixedDurationInMinutes") or d.get("variableDurationFromMinutes")
+    if not m:
+        return ""
+    h = m / 60
+    return f"{h:.0f} h" if h == int(h) else f"{h:.1f} h"
+
+
+def _url(u):
+    if not u:
+        return None
+    if "pid=" not in u and AFFILIATE.get("viator"):
+        u += ("&" if "?" in u else "?") + f"pid={AFFILIATE['viator']}&mcid=42383&medium=api"
+    return u
+
+
+def _parse(data):
+    out = []
+    for p in ((data.get("products") or {}).get("results") or []):
+        rv = p.get("reviews") or {}
+        price = ((p.get("pricing") or {}).get("summary") or {}).get("fromPrice")
+        t = {"title": p.get("title", "").strip(), "img": _img(p), "url": _url(p.get("productUrl")),
+             "rating": rv.get("combinedAverageRating"), "reviews": rv.get("totalReviews") or 0,
+             "duration": _duration(p.get("duration")), "price": price,
+             "currency": (p.get("pricing") or {}).get("currency", "EUR")}
+        if t["title"] and t["url"] and t["img"]:
+            out.append(t)
+    # Prefer well-reviewed tours, keep the API's relevance order otherwise.
+    out.sort(key=lambda t: -(t["reviews"] >= 20 and (t["rating"] or 0) >= 4.5))
+    return out
+
+
+def _fetch(place):
+    if FIXTURES:
+        f = os.path.join(FIXTURES, f"viator-{place['slug']}.json")
+        return json.load(open(f)) if os.path.exists(f) else {}
+    body = {"searchTerm": f"northern lights {place['name']}", "currency": "EUR",
+            "searchTypes": [{"searchType": "PRODUCTS", "pagination": {"start": 1, "count": 12}}]}
+    req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
+        "exp-api-key": KEY, "Accept": "application/json;version=2.0", "Accept-Language": "en-US",
+        "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+def fetch_tours(places):
+    if not KEY and not FIXTURES:
+        print("tours: no VIATOR_API_KEY, using links only")
+        return {}
+    res = {}
+    for p in places:
+        try:
+            res[p["slug"]] = _parse(_fetch(p))[:6]
+        except Exception as ex:  # never break the hourly build over tours
+            print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], file=sys.stderr)
+            res[p["slug"]] = []
+    print("tours:", {k: len(v) for k, v in res.items()})
+    return res
+
+
+if __name__ == "__main__":
+    # Run by .github/workflows/tours.yml once a day: python scripts/tours.py data/tours.json
+    import time
+    sys.path.insert(0, os.path.dirname(__file__))
+    from places import PLACES
+    out = sys.argv[1]
+    if os.path.exists(out) and time.time() - os.path.getmtime(out) < 20 * 3600 and "--force" not in sys.argv:
+        print("tours: fresh enough, skipping")
+        sys.exit(0)
+    res = fetch_tours(PLACES)
+    if res and any(res.values()):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
