@@ -1,0 +1,30 @@
+name: Refresh tours
+# Fetches real tours (photos, prices, reviews) from the Viator Partner API once a day
+# and commits data/tours.json. Runs after each deploy, skips if the file is <20 h old.
+on:
+  workflow_run:
+    workflows: ["Build and deploy"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch tours
+        env:
+          VIATOR_API_KEY: ${{ secrets.VIATOR_API_KEY }}
+        run: |
+          if [ -z "$VIATOR_API_KEY" ]; then echo "No VIATOR_API_KEY secret yet"; exit 0; fi
+          [ -f data/tours.json ] && touch -d "$(git log -1 --format=%cI -- data/tours.json)" data/tours.json
+          python3 scripts/tours.py data/tours.json ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      - name: Commit if changed
+        run: |
+          git config user.name "Aurora Tonight"
+          git config user.email "noreply@github.com"
+          git add data/tours.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh tours from Viator"
+          git push

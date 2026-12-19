@@ -12,3 +12,9 @@ for n, p in enumerate(PLACES):
     base = [10, 30, 60, 80][n % 4]
     ts = [{"time": (t0 + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ"), "data": {"instant": {"details": {"cloud_area_fraction": max(0, min(100, base + random.randint(-25, 25)))}}}} for h in range(96)]
     json.dump({"properties": {"timeseries": ts}}, open(f"{out}/met-{p['slug']}.json", "w"))
+img = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%238a7cff'/%3E%3Cstop offset='1' stop-color='%235cf2a6'/%3E%3C/linearGradient%3E%3Crect width='3' height='2' fill='url(%23g)'/%3E%3C/svg%3E"
+names = ["Northern Lights Chase by Minibus with Hot Drinks and Photos", "Small-Group Aurora Hunt with Professional Photographer", "Aurora Camp with Sami Lavvu and Campfire Dinner", "Northern Lights Fjord Cruise", "Private Aurora Chase in Electric Car", "Husky Sledding Under the Northern Lights"]
+for p in PLACES:
+    res = [{"productCode": f"{i}X", "title": t, "images": [{"variants": [{"width": 480, "height": 320, "url": img}]}], "reviews": {"totalReviews": 40 + 97 * i, "combinedAverageRating": 4.9 - i * .1},
+            "duration": {"fixedDurationInMinutes": 240 + 60 * i}, "pricing": {"summary": {"fromPrice": 109 + 20 * i}, "currency": "EUR"}, "productUrl": f"https://www.viator.com/tours/x/{i}?pid=P00339132&mcid=42383&medium=api"} for i, t in enumerate(names)]
+    json.dump({"products": {"results": res}}, open(f"{out}/viator-{p['slug']}.json", "w"))
