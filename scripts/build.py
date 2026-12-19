@@ -35,6 +35,8 @@ FAQ = [("Can I see the northern lights tonight?", "It depends on three things: a
        ("What Kp do I need in Northern Norway?", "Very little. Tromsø, Alta and the rest of Northern Norway sit under the aurora oval, so Kp 1 to 3 is often enough when the sky is clear and dark."),
        ("When is the northern lights season in Norway?", "From about late September to late March. From late April to mid August the nights are too light.")]
 
+TOURS_JS = """<script>(()=>{const b=document.querySelectorAll('.tcs[data-place]');if(!b.length)return;fetch('/tours.json').then(r=>r.json()).then(d=>b.forEach(el=>{(d[el.dataset.place]||[]).slice(0,+el.dataset.n).forEach(t=>{const a=document.createElement('a');a.className='tc';a.href=t.url;a.rel='sponsored noopener';a.target='_blank';const i=document.createElement('img');i.src=t.img;i.alt='';i.loading='lazy';i.width=480;i.height=320;const w=document.createElement('div');const h=document.createElement('h3');h.textContent=t.title;const m=document.createElement('p');m.className='k';m.textContent=[t.rating?'\\u2605 '+t.rating.toFixed(1)+' ('+t.reviews.toLocaleString('en')+')':'',t.duration].filter(Boolean).join(' \\u00b7 ');w.append(h,m);if(t.price){const p=document.createElement('p');p.className='pr';p.textContent='from '+(t.currency==='EUR'?'\\u20ac':t.currency+' ')+Math.round(t.price);w.append(p)}const s=document.createElement('span');s.className='btn';s.textContent='See dates and prices';w.append(s);a.append(i,w);el.append(a)})})).catch(()=>{})})()</script>"""
+
 
 def lab(s): return "High" if s >= 60 else "Medium" if s >= 35 else "Low"
 def day_name(iso, i): return ["Tonight", "Tomorrow"][i] if i < 2 else date.fromisoformat(iso).strftime("%A")
@@ -80,7 +82,7 @@ def page(path, title, desc, body, depth, fc):
 <dialog id="kpd"><button class="x" id="kpx">Close</button><h2>The Kp scale</h2><p class="k">How strong the northern lights are, from 0 to 9. In Northern Norway you are right under the aurora, so even low numbers can give a show.</p><div class="sc">{''.join(f'<b data-k="{k}" style="background:{COL[lab(80 if k >= 4 else 50 if k >= 2 else 10)]}">{k}</b><span>{t}</span>' for k, t in enumerate(KP))}</div><p class="note">Clear skies and darkness matter as much as Kp.</p></dialog>
 <footer><div class="w">Aurora data: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Weather data: <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0). Forecasts are estimates, not guarantees. <a href="{up}about/">About, affiliate links and privacy</a></div></footer>
 <script>{{const d=document.getElementById('kpd');document.querySelectorAll('.kp').forEach(b=>b.onclick=()=>{{const k=Math.round(+b.dataset.k);d.querySelectorAll('.sc b').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));d.showModal()}});document.getElementById('kpx').onclick=()=>d.close();const s=document.getElementById('sky');if(s&&matchMedia('(prefers-reduced-motion: reduce)').matches)s.pauseAnimations()}}</script>
-{GYG_JS if 'data-gyg-widget' in body else ''}
+{GYG_JS if 'data-gyg-widget' in body else ''}{TOURS_JS if 'data-place=' in body else ''}
 </body></html>"""
     full = os.path.join(OUT, path)
     os.makedirs(full, exist_ok=True)
@@ -89,14 +91,9 @@ def page(path, title, desc, body, depth, fc):
 
 
 def tour_cards(p, n=6, widget=True):
-    ts = TOURS.get(p["slug"]) or []
-    cards = ""
-    for t in ts[:n]:
-        meta = " · ".join(x for x in [f"★ {t['rating']:.1f} ({t['reviews']:,})" if t["rating"] else "", t["duration"]] if x)
-        price = f'<p class="pr">from {"€" if t["currency"] == "EUR" else t["currency"] + " "}{t["price"]:,.0f}</p>' if t["price"] else ""
-        cards += (f'<a class="tc" href="{e(t["url"])}" rel="sponsored noopener" target="_blank"><img src="{e(t["img"])}" alt="" loading="lazy" width="480" height="320">'
-                  f'<div><h3>{e(t["title"])}</h3><p class="k">{e(meta)}</p>{price}<span class="btn">See dates and prices</span></div></a>')
-    out = f'<div class="tcs">{cards}</div>' if cards else ""
+    # Viator content must not be indexed (API terms): cards are filled in the browser from /tours.json.
+    cards = bool(TOURS.get(p["slug"]))
+    out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}"></div>' if cards else ""
     if widget and AFFILIATE["getyourguide"]:
         out += (f'<div class="gyg" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" '
                 f'data-gyg-number-of-items="{3 if cards else 6}" data-gyg-partner-id="{AFFILIATE["getyourguide"]}" data-gyg-q="northern lights {e(p["name"])}"></div>')
@@ -294,13 +291,15 @@ def main():
     guide_pages(fc)
     urls += ["guide/"] + [f"guide/{g['slug']}/" for g in GUIDES] + ["about/"]
     about(fc)
+    with open(os.path.join(OUT, "tours.json"), "w") as f:
+        json.dump(TOURS, f)
     with open(os.path.join(OUT, "forecast.json"), "w") as f:
         json.dump(fc, f)
     if SITE:
         with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>")
         with open(os.path.join(OUT, "robots.txt"), "w") as f:
-            f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+            f.write(f"User-agent: *\nAllow: /\nDisallow: /tours.json\nSitemap: {SITE}/sitemap.xml\n")
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(SITE.split("://")[1] + "\n")
     print("Built", fc["updated"], len(urls), "pages")
