@@ -7,7 +7,7 @@ FIXTURES=<dir> reads <dir>/viator-<slug>.json instead of calling the API.
 import json, os, sys, urllib.request
 from places import AFFILIATE
 
-API = "https://api.viator.com/partner/search/freetext"
+API = os.environ.get("VIATOR_API", "https://api.viator.com/partner") + "/search/freetext"
 KEY = os.environ.get("VIATOR_API_KEY", "").strip()
 FIXTURES = os.environ.get("FIXTURES")
 
@@ -84,7 +84,8 @@ def fetch_tours(places):
         try:
             res[p["slug"]] = _parse(_fetch(p))[:6]
         except Exception as ex:  # never break the hourly build over tours
-            print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], file=sys.stderr)
+            body = ex.read().decode(errors="replace")[:300] if hasattr(ex, "read") else ""
+            print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], body, file=sys.stderr)
             res[p["slug"]] = []
     print("tours:", {k: len(v) for k, v in res.items()})
     return res
