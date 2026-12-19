@@ -1,10 +1,14 @@
-<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#14243d"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cff" stop-opacity="0"/><stop offset=".45" stop-color="#5cf2a6" stop-opacity=".75"/><stop offset="1" stop-color="#5cf2a6" stop-opacity="0"/></linearGradient>
-<filter id="f"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sky">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040913"/><stop offset="1" stop-color="#13233b"/></linearGradient>
+<linearGradient id="cur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7cff" stop-opacity="0"/><stop offset=".35" stop-color="#8a7cff" stop-opacity=".35"/><stop offset=".75" stop-color="#5cf2a6" stop-opacity=".9"/><stop offset="1" stop-color="#5cf2a6" stop-opacity="0"/></linearGradient>
+<pattern id="rays" width="14" height="440" patternUnits="userSpaceOnUse"><rect width="5" height="440" fill="#fff" opacity=".22"/><rect x="8" width="2" height="440" fill="#fff" opacity=".12"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="14 0" dur="2.2s" repeatCount="indefinite"/></pattern>
+<mask id="mk"><rect width="1200" height="440" fill="url(#rays)"/></mask>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#050b15" stop-opacity="0"/><stop offset=".7" stop-color="#050b15" stop-opacity=".82"/><stop offset="1" stop-color="#050b15" stop-opacity=".95"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <rect width="1200" height="440" fill="url(#s)"/>
-<path class="au" d="M-50 230C150 90 330 200 520 120S880 40 1250 150L1250 260C900 170 700 250 520 230S180 210-50 330Z" fill="url(#g)" filter="url(#f)"/>
-<path class="au au2" d="M200 200C400 140 560 220 760 150S1050 110 1250 190L1250 230C1000 170 850 250 700 230S400 200 200 250Z" fill="url(#g)" opacity=".6" filter="url(#f)"/>
-<g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.2"/><circle cx="300" cy="40" r="1"/><circle cx="640" cy="70" r="1.4"/><circle cx="880" cy="30" r="1"/><circle cx="1100" cy="80" r="1.2"/><circle cx="460" cy="20" r="1"/></g>
-<path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#060c16"/>
+<g fill="#fff" opacity=".7"><circle cx="90" cy="40" r="1.2"/><circle cx="300" cy="28" r="1"/><circle cx="640" cy="50" r="1.4"/><circle cx="880" cy="22" r="1"/><circle cx="1100" cy="60" r="1.2"/><circle cx="460" cy="14" r="1"/><circle cx="1010" cy="120" r=".9"/><circle cx="200" cy="110" r=".9"/></g>
+<g filter="url(#soft)">
+<path fill="url(#cur)" opacity=".75" d="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"><animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z;M-40 90C220 130 420 30 640 90S1000 120 1240 50L1240 230C1000 280 800 200 620 260S240 280-40 240Z;M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"/></path>
+<path fill="url(#cur)" mask="url(#mk)" d="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"><animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" values="M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z;M-40 90C220 130 420 30 640 90S1000 120 1240 50L1240 230C1000 280 800 200 620 260S240 280-40 240Z;M-40 60C200 20 380 120 600 70S980 10 1240 80L1240 250C980 190 820 270 600 240S220 200-40 280Z"/></path>
+<path fill="url(#cur)" opacity=".5" d="M300 120C500 70 700 150 900 100S1150 90 1240 130L1240 220C1100 190 950 250 800 230S450 200 300 250Z"><animate attributeName="opacity" values=".25;.6;.25" dur="9s" repeatCount="indefinite"/></path></g>
+<rect width="1200" height="440" fill="url(#scr)"/><path d="M0 440V360L120 300L210 340L330 260L450 330L560 290L680 350L800 280L930 340L1050 300L1200 350V440Z" fill="#050b15"/>
 </svg>
