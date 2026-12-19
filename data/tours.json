@@ -81,9 +81,80 @@
    "duration": "5 h",
    "price": 171.59,
    "currency": "EUR"
+  },
+  {
+   "title": "Sleigh ride Under The Northern Lights",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/09/66/6f/a5.jpg",
+   "url": "https://www.viator.com/tours/Alta/Sleigh-Ride-Under-The-Northern-Lights/d5168-204916P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.714286,
+   "reviews": 21,
+   "duration": "3.5 h",
+   "price": 297.01,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Adventure By Snowmobile",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0f/ec/be/a0.jpg",
+   "url": "https://www.viator.com/tours/Alta/Northern-Lights-Adventure-By-Snowmobile/d5168-314725P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.888889,
+   "reviews": 45,
+   "duration": "4 h",
+   "price": 301.8,
+   "currency": "EUR"
+  },
+  {
+   "title": "Evening Tour and Aurora Borealis Sightseeing in Norway by ATV",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/2a/12/8c/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Eavning-tour-looking-for-the-nothern-ligth-riding-an-ATV/d5168-244058P13?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.818182,
+   "reviews": 33,
+   "duration": "5 h",
+   "price": 209.82,
+   "currency": "EUR"
+  },
+  {
+   "title": "Evening Enchanting Arctic Aurora Husky Visit",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/d9/51/ab/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Aurora-Husky-Visit-An-Enchanting-Arctic-Evening/d5168-314725P42?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 3,
+   "duration": "4 h",
+   "price": 209.73,
+   "currency": "EUR"
   }
  ],
- "lofoten": [],
+ "lofoten": [
+  {
+   "title": "Lofoten Ultimate Aurora Hunt",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/4b/a7/96/caption.jpg",
+   "url": "https://www.viator.com/tours/Svolvaer/Lofoten-Ultimate-Aurora-Hunt/d50279-5530968P7?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 3.9333334,
+   "reviews": 15,
+   "duration": "3 h",
+   "price": 158.09,
+   "currency": "EUR"
+  },
+  {
+   "title": "Lofoten Northern Lights Hunt from Svolvær with Photo Tips",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/f0/6c/a7/caption.jpg",
+   "url": "https://www.viator.com/tours/Svolvaer/Lofoten-Northern-Lights-Hunt-Guided-Tour-from-Svolvaer/d50279-5652748P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 5,
+   "duration": "4 h",
+   "price": 171.5,
+   "currency": "EUR"
+  },
+  {
+   "title": "Lofoten Northern Lights Small Group Tour",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/9a/89/17/caption.jpg",
+   "url": "https://www.viator.com/tours/Lofoten/Lofoten-Northern-Lights-Small-Group-Tour/d33309-5574945P7?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 1,
+   "duration": "3 h",
+   "price": 162.88,
+   "currency": "EUR"
+  }
+ ],
  "senja": [],
  "lyngen": [],
  "narvik": [
@@ -98,7 +169,18 @@
    "currency": "EUR"
   }
  ],
- "kirkenes": [],
+ "kirkenes": [
+  {
+   "title": "Northern Lights Small Group Tour around Kirkenes",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/87/b8/21/caption.jpg",
+   "url": "https://www.viator.com/tours/Norway/Bokun-Free-Product-August-2026-2/d61-5593619P21?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 1,
+   "duration": "3 h",
+   "price": 239.52,
+   "currency": "EUR"
+  }
+ ],
  "bodo": [
   {
    "title": "Northern Lights Tours Bodo Norway",
@@ -108,6 +190,26 @@
    "reviews": 138,
    "duration": "6 h",
    "price": 210.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern lights safari - small group, photos included",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/6e/9a/38/caption.jpg",
+   "url": "https://www.viator.com/tours/Bodo/Hunt-for-the-Northern-Lights-in-the-Arctic-night/d4526-376073P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 10,
+   "duration": "3 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Narvik: Northern Lights Bus Adventure from Cruice Port",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/3d/34/3e/caption.jpg",
+   "url": "https://www.viator.com/tours/Bodo/Authentic-Alta-Experience-Culture-Animals-and-WWII-History/d4526-244058P20?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.3333335,
+   "reviews": 3,
+   "duration": "4 h",
+   "price": 171.5,
    "currency": "EUR"
   }
  ]
