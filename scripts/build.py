@@ -35,7 +35,7 @@ FAQ = [("Can I see the northern lights tonight?", "It depends on three things: a
        ("What Kp do I need in Northern Norway?", "Very little. Tromsø, Alta and the rest of Northern Norway sit under the aurora oval, so Kp 1 to 3 is often enough when the sky is clear and dark."),
        ("When is the northern lights season in Norway?", "From about late September to late March. From late April to mid August the nights are too light.")]
 
-TOURS_JS = """<script>(()=>{const b=document.querySelectorAll('.tcs[data-place]');if(!b.length)return;fetch('/tours.json').then(r=>r.json()).then(d=>b.forEach(el=>{(d[el.dataset.place]||[]).slice(0,+el.dataset.n).forEach(t=>{const a=document.createElement('a');a.className='tc';a.href=t.url;a.rel='sponsored noopener';a.target='_blank';const i=document.createElement('img');i.src=t.img;i.alt='';i.loading='lazy';i.width=480;i.height=320;const w=document.createElement('div');const h=document.createElement('h3');h.textContent=t.title;const m=document.createElement('p');m.className='k';m.textContent=[t.rating?'\\u2605 '+t.rating.toFixed(1)+' ('+t.reviews.toLocaleString('en')+')':'',t.duration].filter(Boolean).join(' \\u00b7 ');w.append(h,m);if(t.price){const p=document.createElement('p');p.className='pr';p.textContent='from '+(t.currency==='EUR'?'\\u20ac':t.currency+' ')+Math.round(t.price);w.append(p)}const s=document.createElement('span');s.className='btn';s.textContent='See dates and prices';w.append(s);a.append(i,w);el.append(a)})})).catch(()=>{})})()</script>"""
+TOURS_JS = """<script>(()=>{const b=document.querySelectorAll('.tcs[data-place]');if(!b.length)return;fetch('/tours.json').then(r=>r.json()).then(d=>b.forEach(el=>{const L=(d[el.dataset.place]||[]).slice(0,+el.dataset.n);L.forEach(()=>el.lastElementChild&&el.lastElementChild.remove());L.reverse().forEach(t=>{const a=document.createElement('a');a.className='tc';a.href=t.url;a.rel='sponsored noopener';a.target='_blank';const i=document.createElement('img');i.src=t.img;i.alt='';i.loading='lazy';i.width=480;i.height=320;const w=document.createElement('div');const h=document.createElement('h3');h.textContent=t.title;const m=document.createElement('p');m.className='k';m.textContent=[t.rating?'\\u2605 '+t.rating.toFixed(1)+' ('+t.reviews.toLocaleString('en')+')':'',t.duration].filter(Boolean).join(' \\u00b7 ');w.append(h,m);if(t.price){const p=document.createElement('p');p.className='pr';p.textContent='from '+(t.currency==='EUR'?'\\u20ac':t.currency+' ')+Math.round(t.price);w.append(p)}const s=document.createElement('span');s.className='btn';s.textContent='See dates and prices';w.append(s);a.append(i,w);el.prepend(a)})})).catch(()=>{})})()</script>"""
 
 
 def lab(s): return "High" if s >= 60 else "Medium" if s >= 35 else "Low"
@@ -98,10 +98,7 @@ TOUR_TYPES = [("Northern lights chase", "A guide drives you to clear skies, ofte
 def tour_cards(p, n=3, widget=None):
     """3 tours. Viator cards are filled in the browser from /tours.json (Viator content must not be indexed).
     Until there is Viator data, show 3 dark tour-type cards that link to GetYourGuide."""
-    if TOURS.get(p["slug"]):
-        out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}"></div>'
-    else:
-        out = '<div class="tcs">' + "".join(
+    out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}">' + "".join(
             f'<a class="tc tt" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)} in {e(p["name"])}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
             for t, d, q in TOUR_TYPES[:n]) + "</div>"
     more = " · ".join(f'<a href="{e(u)}" rel="sponsored noopener" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
@@ -292,7 +289,7 @@ def main():
     fc = build_forecast()
     tf = os.path.join(ROOT, "data", "tours.json")
     try:
-        TOURS.update(json.load(open(tf)) if os.path.exists(tf) and not os.environ.get("FIXTURES") else fetch_tours(PLACES))
+        TOURS.update(json.load(open(tf)) if os.path.exists(tf) else fetch_tours(PLACES))
     except Exception as ex:
         print("tours: skipped,", ex)
     if os.path.exists(OUT):
