@@ -93,3 +93,15 @@ section.alt .tc{background:var(--bg)}
 .more{margin:16px 0 4px;font-size:15px}
 @media(max-width:600px){.hero{min-height:78vh}}
 .hero .t{margin:0 auto;width:100%;padding-bottom:56px}
+#mp{background:#071226;border:1px solid #ffffff14}
+#mp .land{fill:url(#lnd);stroke:#3b5a86;stroke-width:1;stroke-linejoin:round}
+#mp .oth{fill:#111d31;stroke:#22344f;stroke-width:1}
+#mp .grat path{stroke:#ffffff0c;stroke-width:1}
+#mp .lbl{fill:#5b6b80;font:600 13px Outfit,sans-serif;letter-spacing:.2em;stroke:none}
+#mp .lbl.sea{fill:#2f4a6e;font-style:italic}
+#mp text.s{font:500 12px Outfit,sans-serif;stroke-width:3px}
+#mp .oval{animation:ov 9s ease-in-out infinite}@keyframes ov{50%{opacity:.28}}
+@media(prefers-reduced-motion:reduce){#mp .oval{animation:none}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}.ctas .btn.s{background:#050b15aa;backdrop-filter:blur(4px)}
+.tc.tt i{display:block;aspect-ratio:3/1;background:linear-gradient(160deg,#8a7cff55,#5cf2a6aa 60%,#0a1220);}
+.tcs{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}

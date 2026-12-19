@@ -90,15 +90,26 @@ def page(path, title, desc, body, depth, fc):
         f.write(html)
 
 
-def tour_cards(p, n=6, widget=True):
-    # Viator content must not be indexed (API terms): cards are filled in the browser from /tours.json.
-    cards = bool(TOURS.get(p["slug"]))
-    out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}"></div>' if cards else ""
-    if widget and AFFILIATE["getyourguide"]:
-        out += (f'<div class="gyg" data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" '
-                f'data-gyg-number-of-items="{3 if cards else 6}" data-gyg-partner-id="{AFFILIATE["getyourguide"]}" data-gyg-q="northern lights {e(p["name"])}"></div>')
+TOUR_TYPES = [("Northern lights chase", "A guide drives you to clear skies, often 1 to 3 hours away. Warm clothes, hot drinks and photos are usually included.", "northern lights chase"),
+              ("Aurora photo tour", "Small groups with a photographer who sets up your camera or phone and takes portraits of you under the lights.", "northern lights photography tour"),
+              ("Aurora camp and dinner", "Wait for the lights by a campfire or in a Sami lavvu, with a warm meal. Good for families and cold nights.", "northern lights camp dinner")]
+
+
+def tour_cards(p, n=3, widget=None):
+    """3 tours. Viator cards are filled in the browser from /tours.json (Viator content must not be indexed).
+    Until there is Viator data, show 3 dark tour-type cards that link to GetYourGuide."""
+    if TOURS.get(p["slug"]):
+        out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}"></div>'
+    else:
+        out = '<div class="tcs">' + "".join(
+            f'<a class="tc tt" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)} in {e(p["name"])}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
+            for t, d, q in TOUR_TYPES[:n]) + "</div>"
     more = " · ".join(f'<a href="{e(u)}" rel="sponsored noopener" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
     return out + f'<p class="more">{more}</p><p class="note">We may earn a commission from bookings, at no extra cost to you.</p>'
+
+
+def gyg_url(q):
+    return "https://www.getyourguide.com/s/?q=" + q.replace(" ", "+") + (f"&partner_id={AFFILIATE['getyourguide']}" if AFFILIATE["getyourguide"] else "")
 
 
 def summary(fc):
@@ -149,26 +160,40 @@ def months_html(lat=69.6, lon=19):
     return '<div class="mon">' + "".join(f'<div class="{SEASON[i]}" title="{dark_hours(lat, lon, i + 1):.0f} dark hours">{m[:3]}</div>' for i, m in enumerate(MONTHS)) + "</div>"
 
 
+MAP = json.load(open(os.path.join(ROOT, "static", "map.json")))
+
+
 def map_svg(rows, up):
     def xy(la, lo): return round((lo - 12.5) * 52, 1), round((71.4 - la) * 150, 1)
-    land = "L".join(f"{x} {y}" for x, y in (xy(a, b) for a, b in COAST))
+    grat = "".join(f'<path d="M{xy(la, 12)[0]} {xy(la, 12)[1]}H980"/>' for la in (67, 68, 69, 70, 71)) + "".join(f'<path d="M{xy(70, lo)[0]} 0V680"/>' for lo in range(15, 32, 5))
     pts = ""
     for i, (p, n) in enumerate(rows):
         x, y = xy(p["lat"], p["lon"])
-        s = n["score"]
-        pts += (f'<a href="{up}{p["slug"]}/"><g class="pt"><circle class="gl" cx="{x}" cy="{y}" r="{20 + s * .9:.0f}" fill="url(#rg)" opacity="{.25 + s / 130:.2f}" style="animation-delay:{i * .5}s"/>'
-                f'<circle cx="{x}" cy="{y}" r="7" fill="{COL[n["label"]]}"/><text x="{x + 12}" y="{y - 10}">{e(p["name"])}</text></g></a>')
+        s, c = n["score"], COL[n["label"]]
+        lx = x - 14 if p["slug"] in ("kirkenes", "tromso") else x + 14
+        anchor = "end" if p["slug"] in ("kirkenes", "tromso") else "start"
+        pts += (f'<a href="{up}{p["slug"]}/"><g class="pt"><circle class="gl" cx="{x}" cy="{y}" r="{26 + s * 1.1:.0f}" fill="url(#rg)" opacity="{.3 + s / 120:.2f}" style="animation-delay:{i * .5}s"/>'
+                f'<circle cx="{x}" cy="{y}" r="8" fill="{c}" stroke="#050b15" stroke-width="3"/>'
+                f'<text x="{lx}" y="{y - 6}" text-anchor="{anchor}">{e(p["name"])}</text><text class="s" x="{lx}" y="{y + 14}" text-anchor="{anchor}" style="fill:{c}">{n["label"]} · {n["cloud"]}% cloud</text></g></a>')
     return (f'<svg id="mp" viewBox="0 0 980 680" role="img" aria-label="Map of Northern Norway showing tonight\'s aurora chances">'
-            '<defs><radialGradient id="rg"><stop offset="0" stop-color="#5cf2a6" stop-opacity=".9"/><stop offset=".5" stop-color="#5cf2a6" stop-opacity=".35"/><stop offset="1" stop-color="#8a7cff" stop-opacity="0"/></radialGradient></defs>'
-            f'<path class="land" d="M{land}Z"/>{pts}</svg>')
+            '<defs><radialGradient id="rg"><stop offset="0" stop-color="#5cf2a6" stop-opacity=".9"/><stop offset=".5" stop-color="#5cf2a6" stop-opacity=".3"/><stop offset="1" stop-color="#8a7cff" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071226"/><stop offset="1" stop-color="#0b1a30"/></linearGradient>'
+            '<linearGradient id="lnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3150"/><stop offset="1" stop-color="#15253d"/></linearGradient>'
+            '<filter id="blur" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1600" height="900"><feGaussianBlur stdDeviation="28"/></filter></defs>'
+            '<rect width="980" height="680" fill="url(#sea)"/>'
+            '<path class="oval" d="M-40 170 Q 300 40 560 90 T 1020 60" fill="none" stroke="#5cf2a6" stroke-width="90" opacity=".16" filter="url(#blur)"/>'
+            f'<g class="grat">{grat}</g>'
+            f'<path class="oth" d="{MAP["other"]}"/><path class="land" d="{MAP["nor"]}"/>'
+            '<text class="lbl" x="560" y="640">SWEDEN</text><text class="lbl" x="850" y="560">FINLAND</text><text class="lbl" x="905" y="300">RUSSIA</text><text class="lbl sea" x="250" y="60">NORWEGIAN SEA</text><text class="lbl sea" x="700" y="40">BARENTS SEA</text>'
+            f'{pts}</svg>')
 
 
-def hero(fc, p, n, h1, crumb, cta_href):
+def hero(fc, p, n, h1, crumb, cta_href, up_grid=""):
     stats = (f'<div class="stats"><div><strong style="color:{COL[n["label"]]}">{n["label"]}</strong>chance</div>'
              f'<div><strong>Kp {n["kp"]:g}</strong>{kp_btn(n["kp"], "what is this?")}</div>'
              f'<div><strong>{n["cloud"]}%</strong>cloud tonight</div><div><strong>{n["best_time"]}</strong>best hour</div></div>') if n else ""
     return (f'<div class="hero">{HERO}<div class="w t"><p class="k">{crumb}Updated {e(fc["updated"])} Norwegian time</p><h1>{e(h1)}</h1>{stats}'
-            f'<a class="btn" href="#tours">See aurora tours in {e(p["name"])}</a></div></div>')
+            f'<div class="ctas"><a class="btn" href="#tours">See aurora tours in {e(p["name"])}</a><a class="btn s" href="{up_grid}#grid">Where is the best chance the next nights?</a></div></div></div>')
 
 
 def home(fc):
@@ -193,7 +218,7 @@ def place_page(p, fc):
     faq = [(f"Can I see the northern lights in {p['name']} tonight?", f"Tonight's chance in {p['name']} is {n['label'].lower() if n else 'unknown'}. It combines aurora activity with the cloud forecast for the dark hours and updates every hour."),
            (f"What is the best time to see the aurora in {p['name']}?", "Between about 21:00 and 01:00 on dark, clear nights from late September to late March."),
            (f"Do I need a tour in {p['name']}?", "Not always, but guides drive to clear skies, which often decides whether you see anything on a cloudy night.")]
-    body = ((hero(fc, p, n, f"Northern lights in {p['name']} tonight", '<a href="../">All places</a> · ', "") if n else f'<section><div class="w"><h1>Northern lights in {e(p["name"])}</h1></div></section>')
+    body = ((hero(fc, p, n, f"Northern lights in {p['name']} tonight", '<a href="../">All places</a> · ', "", "../") if n else f'<section><div class="w"><h1>Northern lights in {e(p["name"])}</h1></div></section>')
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
             + (f'<section class="alt"><div class="w"><h2>Tonight hour by hour</h2><p class="k">Top row: cloud cover (dark means clear). Bottom row: aurora chance.</p>{hour_grid(n)}</div></section>' if n and n["hours"] else "")
             + f'<section><div class="w"><h2>Next nights in {e(p["name"])}</h2><div class="cards">{nights}</div></div></section>'
@@ -218,7 +243,7 @@ def month_page(p, i, fc):
             f'<div class="stats"><div><strong>{dh:.0f} h</strong>darkness per night</div><div><strong style="color:{COL["High" if SEASON[i] == "y" else "Medium" if SEASON[i] else "Low"]}">{"Good" if SEASON[i] == "y" else "Short" if SEASON[i] else "Too light"}</strong>season</div></div>'
             f'<p>{e(verdict)} {e(extra)}</p><p>{e(p["intro"])}</p>'
             f'<p>Weather decides most nights. Plan three or four nights if you can, and check <a href="../">the live forecast for {e(p["name"])}</a> each afternoon.</p></div></section>'
-            + f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours in {e(p["name"])}</h2>{tour_cards(p, 3)}</div></section>'
+            + f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours in {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
             + f'<section><div class="w prose"><h2>Other months in {e(p["name"])}</h2><div class="links">{others}</div></div></section>')
     page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {p['name']} in {m}: darkness, chances and tours", f"Can you see the northern lights in {p['name']} in {m}? Dark hours per night, what to expect and aurora tours to book.", body, 2, fc)
 
@@ -235,7 +260,7 @@ def compare_page(a, b, fc):
             f'<h2>{e(A["name"])}</h2><p>{e(A["intro"])}</p><h2>{e(B["name"])}</h2><p>{e(B["intro"])}</p>'
             f'<h2>Darkness per night</h2><div class="scroll"><table class="grid"><tr><th>Month</th><th>{e(A["name"])}</th><th>{e(B["name"])}</th></tr>{rows}</table></div>'
             f'<h2>Our take</h2><p>Both lie under the aurora oval, so activity is rarely the problem. The weather is. Pick the place that fits the rest of your trip, stay several nights, and use a guided chase on cloudy evenings. Check <a href="../../#grid">the three-night grid</a> before you book.</p></div></section>'
-            + f'<section class="alt"><div class="w"><h2>Tours in {e(A["name"])}</h2>{tour_cards(A, 3, False)}<h2 style="margin-top:28px">Tours in {e(B["name"])}</h2>{tour_cards(B, 3, False)}</div></section>')
+            + f'<section class="alt"><div class="w"><h2>Tours in {e(A["name"])}</h2>{tour_cards(A)}<h2 style="margin-top:28px">Tours in {e(B["name"])}</h2>{tour_cards(B)}</div></section>')
     page(f"compare/{a}-vs-{b}/", f"{A['name']} or {B['name']} for the northern lights?", f"{A['name']} vs {B['name']} for seeing the aurora: darkness, weather, tonight's chances and tours.", body, 2, fc)
 
 
@@ -256,7 +281,7 @@ def about(fc):
     body = """<section><div class="w prose"><h1>About this site</h1>
 <p>Aurora Tonight Norway combines the aurora forecast from NOAA's Space Weather Prediction Center with cloud forecasts from MET Norway, and updates automatically. The chance shown is our own estimate for the dark hours of the night. Nature does not always follow forecasts.</p>
 <h2>Affiliate links</h2><p>Some links to tours and hotels are affiliate links. If you book through them, we may earn a small commission at no extra cost to you. It does not affect which places or chances we show.</p>
-<h2>Privacy</h2><p>This site itself sets no cookies and collects no personal data. Tour boxes and photos are loaded from GetYourGuide and Viator, who have their own privacy policies.</p>
+<h2>Privacy</h2><p>This site itself sets no cookies and collects no personal data. Tour photos are loaded from Viator, and booking links lead to GetYourGuide, Viator and Booking.com, who have their own privacy policies.</p>
 <h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain).</p></div></section>"""
     page("about/", "About Aurora Tonight Norway", "About the data, affiliate links and privacy.", body, 1, fc)
 
