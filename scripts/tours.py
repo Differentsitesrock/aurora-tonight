@@ -73,11 +73,11 @@ def _parse(data):
     return out
 
 
-def _fetch(place):
+def _fetch(place, term=None):
     if FIXTURES:
-        f = os.path.join(FIXTURES, f"viator-{place['slug']}.json")
+        f = os.path.join(FIXTURES, f"viator-{place['slug']}{'-2' if term else ''}.json")
         return json.load(open(f)) if os.path.exists(f) else {}
-    body = {"searchTerm": f"northern lights {place['name']}", "currency": "EUR",
+    body = {"searchTerm": term or f"northern lights {place['name']}", "currency": "EUR",
             "searchTypes": [{"searchType": "PRODUCTS", "pagination": {"start": 1, "count": 30}}]}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
         "exp-api-key": KEY, "Accept": "application/json;version=2.0", "Accept-Language": "en-US",
@@ -93,7 +93,12 @@ def fetch_tours(places):
     res = {}
     for p in places:
         try:
-            res[p["slug"]] = [t for t in _parse(_fetch(p)) if _local(t, p["slug"])][:6]
+            ts = [t for t in _parse(_fetch(p)) if _local(t, p["slug"])]
+            if len(ts) < 3:  # second try: everything in the place, keep aurora-related tours
+                seen = {t["url"] for t in ts}
+                ts += [t for t in _parse(_fetch(p, p["name"])) if _local(t, p["slug"]) and t["url"] not in seen
+                       and any(w in t["title"].lower() for w in ("aurora", "northern light", "night", "polar"))]
+            res[p["slug"]] = ts[:6]
         except Exception as ex:  # never break the hourly build over tours
             body = ex.read().decode(errors="replace")[:300] if hasattr(ex, "read") else ""
             print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], body, file=sys.stderr)
