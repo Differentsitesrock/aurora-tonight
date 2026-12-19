@@ -75,7 +75,7 @@ def page(path, title, desc, body, depth, fc):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{canon}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}style.css"></head><body>
+<link rel="stylesheet" href="{up}style.css?v={CSSV}"></head><body>
 <div class="w"><nav><b><a href="{up}" style="color:inherit;text-decoration:none">{NAME}</a></b><a href="{up}#grid">Where &amp; when</a><a href="{up}#map">Map</a><a href="{up}#tours">Tours</a><a href="{up}guide/">Guide</a></nav></div>
 {body}
 {bar}
@@ -160,6 +160,8 @@ def months_html(lat=69.6, lon=19):
     return '<div class="mon">' + "".join(f'<div class="{SEASON[i]}" title="{dark_hours(lat, lon, i + 1):.0f} dark hours">{m[:3]}</div>' for i, m in enumerate(MONTHS)) + "</div>"
 
 
+import hashlib
+CSSV = hashlib.md5(open(os.path.join(ROOT, "static", "style.css"), "rb").read()).hexdigest()[:8]
 MAP = json.load(open(os.path.join(ROOT, "static", "map.json")))
 
 
