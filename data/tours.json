@@ -1,0 +1,498 @@
+{
+ "tromso": [
+  {
+   "title": "Tromsø: Northern Lights Safari with Expert Guides and Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/69/bf/ea/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-lights-tour/d4362-216328P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.788618,
+   "reviews": 369,
+   "duration": "5 h",
+   "price": 65.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  },
+  {
+   "title": "Small-Group Northern Lights Tour from Tromso with Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0c/b4/f4/ad.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-by-minibus-photos-included/d4362-43359P5?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.833876,
+   "reviews": 307,
+   "duration": "6.5 h",
+   "price": 125.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small-Group Northern Lights Adventure-Local company",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0a/f5/2d/b7.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Hunting-the-Northern-Lights-in-Tromso/d4362-55004P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.72332,
+   "reviews": 253,
+   "duration": "6 h",
+   "price": 171.02,
+   "currency": "EUR"
+  }
+ ],
+ "alta": [
+  {
+   "title": "Northern Lights tour with Alta Adventure",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/30/7e/92/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Northern-Lights-tour-with-Alta-Adventure/d5168-243496P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.525926,
+   "reviews": 135,
+   "duration": "4 h",
+   "price": 208.86,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Small-Group 4x4 Tour from Reykjavik with Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/e6/9c/cc/caption.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/Reykjavik-Small-Group-Northern-Lights-Tour-with-Snacks-and-Photo/d905-5523638P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.834055,
+   "reviews": 693,
+   "duration": "4 h",
+   "price": 150.0,
+   "currency": "EUR"
+  }
+ ],
+ "lofoten": [
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Husky Visit",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/8a/f0/ca.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Aurora-Husky-Visit/d4362-35313P19?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.6685715,
+   "reviews": 175,
+   "duration": "4.2 h",
+   "price": 190.66,
+   "currency": "EUR"
+  },
+  {
+   "title": "Rovaniemi:%100 Guaranteed Northern Lights Hunt&Small Group",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/79/61/cb/caption.jpg",
+   "url": "https://www.viator.com/tours/Rovaniemi/All-Night-Long-Northern-Lights-Photo-Safari/d22130-481391P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.8813314,
+   "reviews": 691,
+   "duration": "5 h",
+   "price": 169.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  }
+ ],
+ "senja": [
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Midnight Adventure Small-Group from Reykjavík",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/f2/69/a4/caption.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/Midnight-Adventure/d905-107666P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.795098,
+   "reviews": 1020,
+   "duration": "3 h",
+   "price": 116.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Reykjavik Northern Lights Tour with Pro Aurora Photos Small Group",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/10/04/00/6d.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/Northern-Lights-Hunt-with-the-Aurora-Viking/d905-380422P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.937581,
+   "reviews": 769,
+   "duration": "3 h",
+   "price": 151.12,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  }
+ ],
+ "lyngen": [
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Golden Circle & Northern Lights Tour from Reykjavik",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/11/e7/a0/53.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/South-Iceland-and-Northern-Lights-Tour-from-Reykjavik/d905-16698P53?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.7651515,
+   "reviews": 264,
+   "duration": "12.5 h",
+   "price": 143.52,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Tour Yellowknife",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/09/c1/8b/bd.jpg",
+   "url": "https://www.viator.com/tours/Yellowknife/Aurora-Tour/d23637-107890P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.7595506,
+   "reviews": 445,
+   "duration": "4 h",
+   "price": 62.9,
+   "currency": "EUR"
+  }
+ ],
+ "narvik": [
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Reykjavik Northern Lights Tour with Pro Aurora Photos Small Group",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/10/04/00/6d.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/Northern-Lights-Hunt-with-the-Aurora-Viking/d905-380422P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.937581,
+   "reviews": 769,
+   "duration": "3 h",
+   "price": 151.12,
+   "currency": "EUR"
+  },
+  {
+   "title": "Golden Circle & Northern Lights Tour from Reykjavik",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/11/e7/a0/53.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/South-Iceland-and-Northern-Lights-Tour-from-Reykjavik/d905-16698P53?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.7651515,
+   "reviews": 264,
+   "duration": "12.5 h",
+   "price": 143.52,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Rovaniemi:%100 Guaranteed Northern Lights Hunt&Small Group",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/79/61/cb/caption.jpg",
+   "url": "https://www.viator.com/tours/Rovaniemi/All-Night-Long-Northern-Lights-Photo-Safari/d22130-481391P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.8813314,
+   "reviews": 691,
+   "duration": "5 h",
+   "price": 169.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  }
+ ],
+ "kirkenes": [
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Husky Visit",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/8a/f0/ca.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Aurora-Husky-Visit/d4362-35313P19?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.6685715,
+   "reviews": 175,
+   "duration": "4.2 h",
+   "price": 190.66,
+   "currency": "EUR"
+  },
+  {
+   "title": "Golden Circle & Northern Lights Tour from Reykjavik",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/11/e7/a0/53.jpg",
+   "url": "https://www.viator.com/tours/Reykjavik/South-Iceland-and-Northern-Lights-Tour-from-Reykjavik/d905-16698P53?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.7651515,
+   "reviews": 264,
+   "duration": "12.5 h",
+   "price": 143.52,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Rovaniemi:%100 Guaranteed Northern Lights Hunt&Small Group",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/79/61/cb/caption.jpg",
+   "url": "https://www.viator.com/tours/Rovaniemi/All-Night-Long-Northern-Lights-Photo-Safari/d22130-481391P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.8813314,
+   "reviews": 691,
+   "duration": "5 h",
+   "price": 169.0,
+   "currency": "EUR"
+  }
+ ],
+ "bodo": [
+  {
+   "title": "Northern Lights Tours Bodo Norway",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/a0/58/98/caption.jpg",
+   "url": "https://www.viator.com/tours/Bodo/Northern-Lights-Tours-Bodo-Norway/d4526-65601P14?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.927536,
+   "reviews": 138,
+   "duration": "6 h",
+   "price": 210.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Northern Lights Chase - We Go Where The Lights Appear",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/75/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Tour-from-Tromso/d4362-62615P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.92823,
+   "reviews": 627,
+   "duration": "6 h",
+   "price": 117.0,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.803036,
+   "reviews": 2503,
+   "duration": "5 h",
+   "price": 210.78,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights - Aurora with FREE Photos - Arctic Night Tours",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/11/10/fe/caption.jpg",
+   "url": "https://www.viator.com/tours/Fairbanks/Northern-Lights-Aurora-tour/d5269-390056P2?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.892437,
+   "reviews": 595,
+   "duration": "8 h",
+   "price": 213.85,
+   "currency": "EUR"
+  },
+  {
+   "title": "Rovaniemi: Northern Lights Tour - 100% Guarantee & Photos",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/0e/8e/de/caption.jpg",
+   "url": "https://www.viator.com/tours/Rovaniemi/Northern-Lights-Tour-Guaranteed-Viewing-and-Unlimited-Mileage/d22130-424075P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.856086,
+   "reviews": 2703,
+   "duration": "4 h",
+   "price": 125.1,
+   "currency": "EUR"
+  },
+  {
+   "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
+   "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.926905,
+   "reviews": 1286,
+   "duration": "6 h",
+   "price": 164.79,
+   "currency": "EUR"
+  }
+ ]
+}
