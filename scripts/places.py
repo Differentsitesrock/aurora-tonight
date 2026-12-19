@@ -18,13 +18,13 @@ PLACES = [
 ]
 
 # Affiliate ids go here once the partner programs are approved. Empty means plain links.
-AFFILIATE = {"getyourguide": "LNJPLGB", "viator": "", "booking": ""}
+AFFILIATE = {"getyourguide": "LNJPLGB", "viator": "P00339132", "booking": ""}
 
 
 def tour_links(p):
     q = f"northern lights {p['name']}"
     gyg = "https://www.getyourguide.com/s/?q=" + q.replace(" ", "+") + (f"&partner_id={AFFILIATE['getyourguide']}" if AFFILIATE["getyourguide"] else "")
-    via = "https://www.viator.com/searchResults/all?text=" + q.replace(" ", "%20") + (f"&pid={AFFILIATE['viator']}" if AFFILIATE["viator"] else "")
+    via = "https://www.viator.com/searchResults/all?text=" + q.replace(" ", "%20") + (f"&pid={AFFILIATE['viator']}&mcid=42383&medium=link" if AFFILIATE["viator"] else "")
     bk = "https://www.booking.com/searchresults.html?ss=" + p["name"] + (f"&aid={AFFILIATE['booking']}" if AFFILIATE["booking"] else "")
     return [("GetYourGuide", "Aurora tours from " + p["name"], gyg),
             ("Viator", "More aurora tours and chases", via),
