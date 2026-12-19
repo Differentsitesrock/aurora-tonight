@@ -46,6 +46,17 @@ def _url(u):
     return u
 
 
+MATCH = {"tromso": ["tromso", "tromsø"], "alta": ["alta"], "lofoten": ["lofoten", "svolvaer", "svolvær", "leknes", "reine"],
+         "senja": ["senja", "finnsnes"], "lyngen": ["lyngen"], "narvik": ["narvik"], "kirkenes": ["kirkenes"], "bodo": ["bodo", "bodø"]}
+
+
+def _local(t, slug):
+    """Keep only tours that start in this place (freetext search also returns Tromsø, Iceland, Alaska...)."""
+    url = t["url"].lower().split("/tours/")[-1].split("/")[0] if "/tours/" in t["url"] else ""
+    words = MATCH.get(slug, [slug])
+    return any(w in url for w in words) or any(w in t["title"].lower() for w in words)
+
+
 def _parse(data):
     out = []
     for p in ((data.get("products") or {}).get("results") or []):
@@ -67,7 +78,7 @@ def _fetch(place):
         f = os.path.join(FIXTURES, f"viator-{place['slug']}.json")
         return json.load(open(f)) if os.path.exists(f) else {}
     body = {"searchTerm": f"northern lights {place['name']}", "currency": "EUR",
-            "searchTypes": [{"searchType": "PRODUCTS", "pagination": {"start": 1, "count": 12}}]}
+            "searchTypes": [{"searchType": "PRODUCTS", "pagination": {"start": 1, "count": 30}}]}
     req = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST", headers={
         "exp-api-key": KEY, "Accept": "application/json;version=2.0", "Accept-Language": "en-US",
         "Content-Type": "application/json"})
@@ -82,7 +93,7 @@ def fetch_tours(places):
     res = {}
     for p in places:
         try:
-            res[p["slug"]] = _parse(_fetch(p))[:6]
+            res[p["slug"]] = [t for t in _parse(_fetch(p)) if _local(t, p["slug"])][:6]
         except Exception as ex:  # never break the hourly build over tours
             body = ex.read().decode(errors="replace")[:300] if hasattr(ex, "read") else ""
             print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], body, file=sys.stderr)
