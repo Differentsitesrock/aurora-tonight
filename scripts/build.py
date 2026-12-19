@@ -276,6 +276,9 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), OUT)
+    for f in os.listdir(os.path.join(ROOT, "static")):
+        if f.startswith("google") and f.endswith(".html"):
+            shutil.copy(os.path.join(ROOT, "static", f), OUT)
     urls = [""]
     home(fc)
     for p in PLACES:
