@@ -18,7 +18,7 @@ PLACES = [
 ]
 
 # Affiliate ids go here once the partner programs are approved. Empty means plain links.
-AFFILIATE = {"getyourguide": "", "viator": "", "booking": ""}
+AFFILIATE = {"getyourguide": "LNJPLGB", "viator": "", "booking": ""}
 
 
 def tour_links(p):
