@@ -71,12 +71,33 @@
    "duration": "4 h",
    "price": 208.86,
    "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Alta - Guide & Photos included",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/08/93/44/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Northern-Lights-Chase-in-Alta-Norway-with-Local-Guide/d5168-5698205P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 4,
+   "duration": "5 h",
+   "price": 171.59,
+   "currency": "EUR"
   }
  ],
  "lofoten": [],
  "senja": [],
  "lyngen": [],
- "narvik": [],
+ "narvik": [
+  {
+   "title": "Narvik: Northern Lights Bus Adventure from Cruice Port",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/3d/34/3e/caption.jpg",
+   "url": "https://www.viator.com/tours/Bodo/Authentic-Alta-Experience-Culture-Animals-and-WWII-History/d4526-244058P20?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.3333335,
+   "reviews": 3,
+   "duration": "4 h",
+   "price": 171.5,
+   "currency": "EUR"
+  }
+ ],
  "kirkenes": [],
  "bodo": [
   {
