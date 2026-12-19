@@ -95,12 +95,12 @@ TOUR_TYPES = [("Northern lights chase", "A guide drives you to clear skies, ofte
               ("Aurora camp and dinner", "Wait for the lights by a campfire or in a Sami lavvu, with a warm meal. Good for families and cold nights.", "northern lights camp dinner")]
 
 
-def tour_cards(p, n=3, widget=None):
+def tour_cards(p, n=5, widget=None):
     """3 tours. Viator cards are filled in the browser from /tours.json (Viator content must not be indexed).
     Until there is Viator data, show 3 dark tour-type cards that link to GetYourGuide."""
     out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}">' + "".join(
             f'<a class="tc tt" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)} in {e(p["name"])}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
-            for t, d, q in TOUR_TYPES[:n]) + "</div>"
+            for t, d, q in TOUR_TYPES[:3]) + "</div>"
     more = " · ".join(f'<a href="{e(u)}" rel="sponsored noopener" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
     return out + f'<p class="more">{more}</p><p class="note">We may earn a commission from bookings, at no extra cost to you.</p>'
 
