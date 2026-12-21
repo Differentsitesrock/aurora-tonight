@@ -38,6 +38,10 @@ FAQ = [("Can I see the northern lights tonight?", "It depends on three things: a
 TOURS_JS = """<script>(()=>{const b=document.querySelectorAll('.tcs[data-place]');if(!b.length)return;fetch('/tours.json').then(r=>r.json()).then(d=>b.forEach(el=>{const L=(d[el.dataset.place]||[]).slice(0,+el.dataset.n);L.forEach(()=>el.lastElementChild&&el.lastElementChild.remove());L.reverse().forEach(t=>{const a=document.createElement('a');a.className='tc';a.href=t.url;a.rel='sponsored noopener';a.target='_blank';const i=document.createElement('img');i.src=t.img;i.alt='';i.loading='lazy';i.width=480;i.height=320;const w=document.createElement('div');const h=document.createElement('h3');h.textContent=t.title;const m=document.createElement('p');m.className='k';m.textContent=[t.rating?'\\u2605 '+t.rating.toFixed(1)+' ('+t.reviews.toLocaleString('en')+')':'',t.duration].filter(Boolean).join(' \\u00b7 ');w.append(h,m);if(t.price){const p=document.createElement('p');p.className='pr';p.textContent='from '+(t.currency==='EUR'?'\\u20ac':t.currency+' ')+Math.round(t.price);w.append(p)}const s=document.createElement('span');s.className='btn';s.textContent='See dates and prices';w.append(s);a.append(i,w);el.prepend(a)})})).catch(()=>{})})()</script>"""
 
 
+# Cookiefri teller (GoatCounter), samme konto som alle prosjektene. Teller også klikk ut til partnere.
+GC = '<script>window.goatcounter={path:function(p){return location.host+p}};addEventListener(\'click\',function(e){var a=e.target.closest&&e.target.closest(\'a[href^="http"]\');if(a&&a.host!==location.host&&window.goatcounter.count)window.goatcounter.count({path:\'ut:\'+location.host+\'/\'+a.host.replace(/^www\\./,\'\'),title:location.pathname,event:true})},true)</script><script data-goatcounter="https://differentsitesrock.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+
 def lab(s): return "High" if s >= 60 else "Medium" if s >= 35 else "Low"
 def day_name(iso, i): return ["Tonight", "Tomorrow"][i] if i < 2 else date.fromisoformat(iso).strftime("%A")
 def kp_btn(kp, text=None): return f'<button class="kp" data-k="{kp}">{text or f"Kp {kp:g}"}</button>'
@@ -75,7 +79,7 @@ def page(path, title, desc, body, depth, fc):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{canon}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}style.css?v={CSSV}"></head><body>
+<link rel="stylesheet" href="{up}style.css?v={CSSV}">{GC}</head><body>
 <div class="w"><nav><b><a href="{up}" style="color:inherit;text-decoration:none">{NAME}</a></b><a href="{up}#grid">Where &amp; when</a><a href="{up}#map">Map</a><a href="{up}#tours">Tours</a><a href="{up}guide/">Guide</a></nav></div>
 {body}
 {bar}
