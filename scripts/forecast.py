@@ -102,8 +102,9 @@ def score_place(place, kp, clouds, day, after=None):
 def build_forecast():
     kp = parse_kp(get_json(KP_URL, "kp.json"))
     now = datetime.now(TZ)
-    # Before 06:00 the "tonight" still means the night that started yesterday evening.
-    today = (now - timedelta(hours=6)).date()
+    # Until 04:00 "tonight" is the night that started yesterday evening (it runs to 03:00).
+    # After that it is this evening, so the page is never empty in the morning.
+    today = (now - timedelta(hours=4)).date()
     days = [today + timedelta(days=i) for i in range(3)]
     result = {"updated": now.strftime("%Y-%m-%d %H:%M"), "nights": [d.isoformat() for d in days], "places": {}}
     for p in PLACES:
