@@ -207,7 +207,7 @@ def home(fc):
     body = (hero(fc, p, n, h1, "", "")
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2><p class="k">Guides drive to wherever the sky is clear. On a cloudy night that is what decides whether you see the lights.</p>{tour_cards(p)}<div class="links">{others}</div></div></section>'
             + f'<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights</h2><p style="max-width:70ch">{summary(fc)}</p>{grid(fc, "")}</div></section>'
-            + f'<section id="map"><div class="w"><h2>Explore the map</h2><p class="k">The brighter the glow, the better your chances tonight. Tap a place for details.</p>{map_svg(ranked(fc, 0), "")}</div></section>'
+            + f'<section id="map"><div class="w"><h2>Explore the map</h2><p class="k">The brighter the glow, the better your chances tonight. Tap a place for details.</p>{map_svg(ranked(fc, 0) or ranked(fc, 1), "")}</div></section>'
             + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="tromso/january/">Month-by-month guides</a></p></div></section>'
             + f'<section id="guide"><div class="w prose"><h2>Questions visitors ask</h2>{faq_html(FAQ)}</div></section>')
     page("", f"Northern lights tonight in Norway: where to go | {NAME}", "Where to see the northern lights tonight in Northern Norway. Tromsø, Alta, Lofoten and more ranked by aurora activity and cloud cover, updated every hour, with tours to book.", body, 0, fc)
