@@ -4,8 +4,8 @@
    "title": "Tromsø: Northern Lights Safari with Expert Guides and Photos",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/69/bf/ea/caption.jpg",
    "url": "https://www.viator.com/tours/Tromso/Northern-lights-tour/d4362-216328P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.8063726,
-   "reviews": 408,
+   "rating": 4.8052883,
+   "reviews": 416,
    "duration": "5 h",
    "price": 65.0,
    "currency": "EUR"
@@ -14,10 +14,10 @@
    "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
    "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.8032722,
-   "reviews": 2506,
+   "rating": 4.802312,
+   "reviews": 2509,
    "duration": "5 h",
-   "price": 211.86,
+   "price": 212.07,
    "currency": "EUR"
   },
   {
@@ -37,17 +37,17 @@
    "rating": 4.927301,
    "reviews": 1293,
    "duration": "6 h",
-   "price": 165.64,
+   "price": 155.77,
    "currency": "EUR"
   },
   {
    "title": "Tromso Northern Lights Minibus Chase Small Group Tour with Photos",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/16/20/b8/9e.jpg",
    "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Trip/d4362-89661P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.786232,
-   "reviews": 1380,
+   "rating": 4.7863865,
+   "reviews": 1381,
    "duration": "7 h",
-   "price": 144.45,
+   "price": 144.59,
    "currency": "EUR"
   },
   {
@@ -69,7 +69,7 @@
    "rating": 4.525926,
    "reviews": 135,
    "duration": "4 h",
-   "price": 209.94,
+   "price": 210.14,
    "currency": "EUR"
   },
   {
@@ -79,17 +79,47 @@
    "rating": 5.0,
    "reviews": 4,
    "duration": "5 h",
-   "price": 172.48,
+   "price": 172.64,
    "currency": "EUR"
   },
   {
-   "title": "Small Group Northern Lights Hunt in Alta",
-   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/16/25/22/de.jpg",
-   "url": "https://www.viator.com/tours/Alta/Small-Group-Northern-Lights-Hunt-in-Alta/d5168-314725P32?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.75,
-   "reviews": 8,
+   "title": "Sleigh ride Under The Northern Lights",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/09/66/6f/a5.jpg",
+   "url": "https://www.viator.com/tours/Alta/Sleigh-Ride-Under-The-Northern-Lights/d5168-204916P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.7272725,
+   "reviews": 22,
+   "duration": "3.5 h",
+   "price": 298.82,
+   "currency": "EUR"
+  },
+  {
+   "title": "Northern Lights Adventure By Snowmobile",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0f/ec/be/a0.jpg",
+   "url": "https://www.viator.com/tours/Alta/Northern-Lights-Adventure-By-Snowmobile/d5168-314725P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.888889,
+   "reviews": 45,
    "duration": "4 h",
-   "price": 211.77,
+   "price": 303.64,
+   "currency": "EUR"
+  },
+  {
+   "title": "Evening Tour and Aurora Borealis Sightseeing in Norway by ATV",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/35/2a/12/8c/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Eavning-tour-looking-for-the-nothern-ligth-riding-an-ATV/d5168-244058P13?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 4.818182,
+   "reviews": 33,
+   "duration": "5 h",
+   "price": 211.1,
+   "currency": "EUR"
+  },
+  {
+   "title": "Evening Enchanting Arctic Aurora Husky Visit",
+   "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/33/d9/51/ab/caption.jpg",
+   "url": "https://www.viator.com/tours/Alta/Aurora-Husky-Visit-An-Enchanting-Arctic-Evening/d5168-314725P42?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
+   "rating": 5.0,
+   "reviews": 3,
+   "duration": "4 h",
+   "price": 211.01,
    "currency": "EUR"
   }
  ],
@@ -101,7 +131,7 @@
    "rating": 3.9333334,
    "reviews": 15,
    "duration": "3 h",
-   "price": 158.9,
+   "price": 159.05,
    "currency": "EUR"
   },
   {
@@ -111,7 +141,7 @@
    "rating": 5.0,
    "reviews": 5,
    "duration": "4 h",
-   "price": 172.38,
+   "price": 172.54,
    "currency": "EUR"
   },
   {
@@ -121,7 +151,7 @@
    "rating": 5.0,
    "reviews": 1,
    "duration": "3 h",
-   "price": 163.71,
+   "price": 163.87,
    "currency": "EUR"
   }
  ],
@@ -135,7 +165,7 @@
    "rating": 4.3333335,
    "reviews": 3,
    "duration": "4 h",
-   "price": 172.38,
+   "price": 172.54,
    "currency": "EUR"
   }
  ],
@@ -147,7 +177,7 @@
    "rating": 5.0,
    "reviews": 1,
    "duration": "3 h",
-   "price": 240.76,
+   "price": 240.98,
    "currency": "EUR"
   }
  ],
@@ -169,7 +199,7 @@
    "rating": 5.0,
    "reviews": 10,
    "duration": "3 h",
-   "price": 211.86,
+   "price": 212.07,
    "currency": "EUR"
   },
   {
@@ -179,7 +209,7 @@
    "rating": 4.3333335,
    "reviews": 3,
    "duration": "4 h",
-   "price": 172.38,
+   "price": 172.54,
    "currency": "EUR"
   }
  ]
