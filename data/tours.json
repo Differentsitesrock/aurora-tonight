@@ -14,8 +14,8 @@
    "title": "Tromsø: Northern Lights Safari with Expert Guides and Photos",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/69/bf/ea/caption.jpg",
    "url": "https://www.viator.com/tours/Tromso/Northern-lights-tour/d4362-216328P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.792453,
-   "reviews": 424,
+   "rating": 4.7977014,
+   "reviews": 435,
    "duration": "5 h",
    "price": 80.0,
    "currency": "EUR"
@@ -24,30 +24,30 @@
    "title": "Tromsø Small-Group Northern Lights Tour: Campfire, Meal & Photos",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/74/fb/a1.jpg",
    "url": "https://www.viator.com/tours/Tromso/Small-Group-Aurora-Hunting-Northern-Lights-Tour-from-Tromso/d4362-7700P4?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.802548,
-   "reviews": 2512,
+   "rating": 4.802381,
+   "reviews": 2520,
    "duration": "5 h",
-   "price": 212.11,
+   "price": 211.98,
    "currency": "EUR"
   },
   {
    "title": "Tromsø: Small Group All-Inclusive Northern Lights Chase",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/73/d0/0d/caption.jpg",
    "url": "https://www.viator.com/tours/Tromso/Small-group-Northern-Lights-tour-All-inclusive-Northern-Horizon/d4362-62615P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.925983,
-   "reviews": 1297,
+   "rating": 4.9261537,
+   "reviews": 1300,
    "duration": "6 h",
-   "price": 165.83,
+   "price": 165.73,
    "currency": "EUR"
   },
   {
    "title": "Tromso Northern Lights: Aurora Big Bus Chase with Photos Included",
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/09/4e/ba/21.jpg",
    "url": "https://www.viator.com/tours/Tromso/Northern-Lights-Chase-by-Bus/d4362-68257P1?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
-   "rating": 4.866397,
-   "reviews": 1729,
+   "rating": 4.866551,
+   "reviews": 1731,
    "duration": "5 h",
-   "price": 84.84,
+   "price": 105.99,
    "currency": "EUR"
   },
   {
@@ -69,7 +69,7 @@
    "rating": 4.525926,
    "reviews": 135,
    "duration": "4 h",
-   "price": 210.18,
+   "price": 210.05,
    "currency": "EUR"
   },
   {
@@ -79,7 +79,7 @@
    "rating": 5.0,
    "reviews": 4,
    "duration": "5 h",
-   "price": 172.68,
+   "price": 172.57,
    "currency": "EUR"
   },
   {
@@ -89,7 +89,7 @@
    "rating": 4.7272725,
    "reviews": 22,
    "duration": "3.5 h",
-   "price": 298.88,
+   "price": 298.7,
    "currency": "EUR"
   },
   {
@@ -99,7 +99,7 @@
    "rating": 4.8913045,
    "reviews": 46,
    "duration": "4 h",
-   "price": 303.7,
+   "price": 303.51,
    "currency": "EUR"
   },
   {
@@ -109,7 +109,7 @@
    "rating": 4.818182,
    "reviews": 33,
    "duration": "5 h",
-   "price": 211.15,
+   "price": 211.01,
    "currency": "EUR"
   },
   {
@@ -119,7 +119,7 @@
    "rating": 5.0,
    "reviews": 3,
    "duration": "4 h",
-   "price": 211.05,
+   "price": 210.92,
    "currency": "EUR"
   }
  ],
@@ -131,7 +131,7 @@
    "rating": 3.9333334,
    "reviews": 15,
    "duration": "3 h",
-   "price": 159.08,
+   "price": 158.98,
    "currency": "EUR"
   },
   {
@@ -139,9 +139,9 @@
    "img": "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/r/34/f0/6c/a7/caption.jpg",
    "url": "https://www.viator.com/tours/Svolvaer/Lofoten-Northern-Lights-Hunt-Guided-Tour-from-Svolvaer/d50279-5652748P6?mcid=42383&pid=P00339132&medium=api&api_version=2.0",
    "rating": 5.0,
-   "reviews": 6,
+   "reviews": 7,
    "duration": "4 h",
-   "price": 172.58,
+   "price": 172.47,
    "currency": "EUR"
   },
   {
@@ -151,7 +151,7 @@
    "rating": 5.0,
    "reviews": 1,
    "duration": "3 h",
-   "price": 163.9,
+   "price": 163.8,
    "currency": "EUR"
   }
  ],
@@ -165,7 +165,7 @@
    "rating": 4.3333335,
    "reviews": 3,
    "duration": "4 h",
-   "price": 172.58,
+   "price": 172.47,
    "currency": "EUR"
   }
  ],
@@ -177,7 +177,7 @@
    "rating": 5.0,
    "reviews": 1,
    "duration": "3 h",
-   "price": 241.03,
+   "price": 240.88,
    "currency": "EUR"
   }
  ],
@@ -199,7 +199,7 @@
    "rating": 5.0,
    "reviews": 10,
    "duration": "3 h",
-   "price": 212.11,
+   "price": 211.98,
    "currency": "EUR"
   },
   {
@@ -209,7 +209,7 @@
    "rating": 4.3333335,
    "reviews": 3,
    "duration": "4 h",
-   "price": 172.58,
+   "price": 172.47,
    "currency": "EUR"
   }
  ]
