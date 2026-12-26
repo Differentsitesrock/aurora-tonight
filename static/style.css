@@ -108,3 +108,4 @@ section.alt .tc{background:var(--bg)}
 @media(min-width:1100px){.tcs{grid-template-columns:repeat(5,minmax(0,1fr))}.tcs:not(:has(.tc:not(.tt))){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.tcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.tcs .tc{flex:0 0 80%;scroll-snap-align:start}
 #mp text{font-size:34px;stroke-width:7px}#mp text.s{display:none}#mp .lbl{font-size:24px}#mp circle[r="8"]{r:14}}
+.grid.txt td{color:var(--ink);text-align:left;font-weight:400;padding-left:0}.grid.txt td a{color:var(--a);font-weight:600}

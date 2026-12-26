@@ -277,7 +277,7 @@ def compare_page(a, b, fc):
         tonight = f'<div class="take"><p style="margin:0">Tonight: <b>{e(A["name"])}</b> {na["label"].lower()} chance ({na["sky"].lower()}), <b>{e(B["name"])}</b> {nb["label"].lower()} chance ({nb["sky"].lower()}). Right now <b>{e(w["name"])}</b> is the better bet.</p></div>'
     body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">Compare</a></p><h1>{e(A["name"])} or {e(B["name"])} for the northern lights?</h1>{tonight}'
             f'<h2>{e(A["name"])}</h2><p>{e(A["intro"])}</p><h2>{e(B["name"])}</h2><p>{e(B["intro"])}</p>'
-            f'<h2>Darkness per night</h2><div class="scroll"><table class="grid"><tr><th>Month</th><th>{e(A["name"])}</th><th>{e(B["name"])}</th></tr>{rows}</table></div>'
+            f'<h2>Darkness per night</h2><div class="scroll"><table class="grid txt"><tr><th>Month</th><th>{e(A["name"])}</th><th>{e(B["name"])}</th></tr>{rows}</table></div>'
             f'<h2>Our take</h2><p>Both lie under the aurora oval, so activity is rarely the problem. The weather is. Pick the place that fits the rest of your trip, stay several nights, and use a guided chase on cloudy evenings. Check <a href="../../#grid">the three-night grid</a> before you book.</p></div></section>'
             + f'<section class="alt"><div class="w"><h2>Tours in {e(A["name"])}</h2>{tour_cards(A)}<h2 style="margin-top:28px">Tours in {e(B["name"])}</h2>{tour_cards(B)}</div></section>')
     page(f"compare/{a}-vs-{b}/", f"{A['name']} or {B['name']} for the northern lights?", f"{A['name']} vs {B['name']} for seeing the aurora: darkness, weather, tonight's chances and tours.", body, 2, fc)
@@ -287,7 +287,7 @@ def compare_index(fc):
     links = "".join(f'<a href="{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE)
     rows = "".join(f'<tr><td><a href="../{p["slug"]}/">{e(p["name"])}</a></td><td>{dark_hours(p["lat"], p["lon"], 10):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 12):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 3):.0f} h</td></tr>' for p in PLACES)
     about = "".join(f'<h3>{e(p["name"])}</h3><p>{e(p["intro"])}</p>' for p in PLACES)
-    page("compare/", "Compare northern lights destinations in Norway", "Which place in Northern Norway is best for the northern lights? Side-by-side comparisons.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><p>All eight places are far enough north for the northern lights. What separates them is weather, darkness and how easy it is to get around.</p><div class="links">{links}</div><h2>Darkness per night</h2><div class="scroll"><table class="grid"><tr><th>Place</th><th>October</th><th>December</th><th>March</th></tr>{rows}</table></div><h2>The places in short</h2>{about}</div></section>', 1, fc)
+    page("compare/", "Compare northern lights destinations in Norway", "Which place in Northern Norway is best for the northern lights? Side-by-side comparisons.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><p>All eight places are far enough north for the northern lights. What separates them is the weather and how easy it is to get around. Darkness is almost the same everywhere.</p><div class="links">{links}</div><h2>Darkness per night</h2><div class="scroll"><table class="grid txt"><tr><th>Place</th><th>October</th><th>December</th><th>March</th></tr>{rows}</table></div><h2>The places in short</h2>{about}</div></section>', 1, fc)
 
 
 def guide_pages(fc):
