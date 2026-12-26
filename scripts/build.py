@@ -30,7 +30,7 @@ COAST = [[67, 13.8], [67.3, 14.3], [67.9, 15], [68.1, 13], [68.4, 14.6], [68.5, 
          [71.1, 28], [70.7, 29.5], [70.3, 31], [69.8, 30.8], [69.4, 28.9], [69.9, 27.4], [69.5, 25.8], [68.6, 24.9], [69, 23],
          [69.3, 21], [69.06, 20.55], [68.4, 18.1], [68, 17.9], [67.5, 16.3], [67, 15.8]]
 COMPARE = [("tromso", "alta"), ("tromso", "lofoten"), ("alta", "kirkenes"), ("lofoten", "senja"), ("tromso", "lyngen")]
-FAQ = [("Can I see the northern lights tonight?", "It depends on three things: aurora activity, darkness and clear skies. The grid on this page combines all three for every place, updated every hour."),
+FAQ = [("Can I see the northern lights tonight?", "It depends on three things: aurora activity, darkness and clear skies. The grid on this page combines all three for every place and is updated several times a day."),
        ("Do I need a tour to see the northern lights?", "No, but it helps. Guides drive to wherever the sky is clear, often 1 to 3 hours away, which makes the difference on cloudy nights."),
        ("What Kp do I need in Northern Norway?", "Very little. Tromsø, Alta and the rest of Northern Norway sit under the aurora oval, so Kp 1 to 3 is often enough when the sky is clear and dark."),
        ("When is the northern lights season in Norway?", "From about late September to late March. From late April to mid August the nights are too light.")]
@@ -69,15 +69,31 @@ def faq_html(items):
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>')
 
 
+def breadcrumbs(path):
+    """Breadcrumb data for Google: Home > Tromsø > March."""
+    parts, items = path.strip("/").split("/"), [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"}]
+    names = {**{p["slug"]: p["name"] for p in PLACES}, **{f"{a}-vs-{b}": f"{BY[a]['name']} or {BY[b]['name']}" for a, b in COMPARE}, **{g["slug"]: g["title"] for g in GUIDES}}
+    for i, x in enumerate(parts):
+        items.append({"@type": "ListItem", "position": i + 2, "name": names.get(x, x.capitalize()), "item": f"{SITE}/{'/'.join(parts[:i + 1])}/"})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+
+
 def page(path, title, desc, body, depth, fc):
     up = "../" * depth
     canon = f'<link rel="canonical" href="{SITE}/{path}">' if SITE else ""
+    seo = ""
+    if SITE:
+        ld = breadcrumbs(path) if path else {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": f"{SITE}/", "description": desc}
+        seo = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:url" content="{SITE}/{path}"><meta property="og:image" content="{SITE}/og.png">'
+               f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+               f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     bp, bn = best(fc, 0)
     bar = (f'<div class="bar2"><div class="w"><span><b>Best tonight: {e(bp["name"])}</b> · {bn["label"] if bn else "Low"} chance</span>'
            f'<a class="btn" href="{e(tour_links(bp)[0][2])}" rel="sponsored noopener" target="_blank">Book a tour</a></div></div>')
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{canon}
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{seo}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css?v={CSSV}">{GC}</head><body>
 <div class="w"><nav><b><a href="{up}" style="color:inherit;text-decoration:none">{NAME}</a></b><a href="{up}#grid">Where &amp; when</a><a href="{up}#map">Map</a><a href="{up}#tours">Tours</a><a href="{up}guide/">Guide</a></nav></div>
@@ -210,7 +226,7 @@ def home(fc):
             + f'<section id="map"><div class="w"><h2>Explore the map</h2><p class="k">The brighter the glow, the better your chances tonight. Tap a place for details.</p>{map_svg(ranked(fc, 0) or ranked(fc, 1), "")}</div></section>'
             + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="tromso/january/">Month-by-month guides</a></p></div></section>'
             + f'<section id="guide"><div class="w prose"><h2>Questions visitors ask</h2>{faq_html(FAQ)}</div></section>')
-    page("", f"Northern lights tonight in Norway: where to go | {NAME}", "Where to see the northern lights tonight in Northern Norway. Tromsø, Alta, Lofoten and more ranked by aurora activity and cloud cover, updated every hour, with tours to book.", body, 0, fc)
+    page("", "Northern lights tonight in Norway: where to see them", "Where to see the northern lights tonight in Northern Norway. Tromsø, Alta, Lofoten and more ranked by aurora activity and cloud cover, with tours to book.", body, 0, fc)
 
 
 def place_page(p, fc):
@@ -218,7 +234,7 @@ def place_page(p, fc):
     n = ns[0]
     nights = "".join(f'<div class="c"><p class="k">{day_name(iso, i)}</p><div class="big" style="color:{COL[x["label"]]}">{x["label"]}</div><p class="k">{x["sky"]}, Kp up to {x["kp"]:g}</p></div>' for i, (iso, x) in enumerate(zip(fc["nights"], ns)) if x)
     mlinks = "".join(f'<a href="{m.lower()}/">{m}</a>' for i, m in enumerate(MONTHS) if SEASON[i])
-    faq = [(f"Can I see the northern lights in {p['name']} tonight?", f"Tonight's chance in {p['name']} is {n['label'].lower() if n else 'unknown'}. It combines aurora activity with the cloud forecast for the dark hours and updates every hour."),
+    faq = [(f"Can I see the northern lights in {p['name']} tonight?", f"Tonight's chance in {p['name']} is {n['label'].lower() if n else 'unknown'}. It combines aurora activity with the cloud forecast for the dark hours and is updated several times a day."),
            (f"What is the best time to see the aurora in {p['name']}?", "Between about 21:00 and 01:00 on dark, clear nights from late September to late March."),
            (f"Do I need a tour in {p['name']}?", "Not always, but guides drive to clear skies, which often decides whether you see anything on a cloudy night.")]
     body = ((hero(fc, p, n, f"Northern lights in {p['name']} tonight", '<a href="../">All places</a> · ', "", "../") if n else f'<section><div class="w"><h1>Northern lights in {e(p["name"])}</h1></div></section>')
@@ -227,7 +243,7 @@ def place_page(p, fc):
             + f'<section><div class="w"><h2>Next nights in {e(p["name"])}</h2><div class="cards">{nights}</div></div></section>'
             + f'<section class="alt"><div class="w prose"><h2>About aurora watching in {e(p["name"])}</h2><p>{e(p["intro"])}</p><h2>{e(p["name"])} month by month</h2><div class="links">{mlinks}</div></div></section>'
             + f'<section><div class="w prose"><h2>Questions about {e(p["name"])}</h2>{faq_html(faq)}</div></section>')
-    page(f"{p['slug']}/", f"Northern lights in {p['name']} tonight: aurora forecast and tours", f"Will you see the northern lights in {p['name']} tonight? Hour-by-hour aurora chances from activity and cloud cover, updated every hour, plus tours to book.", body, 1, fc)
+    page(f"{p['slug']}/", f"Northern lights in {p['name']} tonight: aurora forecast and tours", f"Will you see the northern lights in {p['name']} tonight? Hour-by-hour aurora chances from activity and cloud cover, plus tours to book.", body, 1, fc)
 
 
 def month_page(p, i, fc):
@@ -248,7 +264,7 @@ def month_page(p, i, fc):
             f'<p>Weather decides most nights. Plan three or four nights if you can, and check <a href="../">the live forecast for {e(p["name"])}</a> each afternoon.</p></div></section>'
             + f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours in {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
             + f'<section><div class="w prose"><h2>Other months in {e(p["name"])}</h2><div class="links">{others}</div></div></section>')
-    page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {p['name']} in {m}: darkness, chances and tours", f"Can you see the northern lights in {p['name']} in {m}? Dark hours per night, what to expect and aurora tours to book.", body, 2, fc)
+    page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {p['name']} in {m}: chances and tours", f"Can you see the northern lights in {p['name']} in {m}? Dark hours per night, what to expect and aurora tours to book.", body, 2, fc)
 
 
 def compare_page(a, b, fc):
@@ -269,7 +285,9 @@ def compare_page(a, b, fc):
 
 def compare_index(fc):
     links = "".join(f'<a href="{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE)
-    page("compare/", "Compare northern lights destinations in Norway", "Which place in Northern Norway is best for the northern lights? Side-by-side comparisons.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><div class="links">{links}</div></div></section>', 1, fc)
+    rows = "".join(f'<tr><td><a href="../{p["slug"]}/">{e(p["name"])}</a></td><td>{dark_hours(p["lat"], p["lon"], 10):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 12):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 3):.0f} h</td></tr>' for p in PLACES)
+    about = "".join(f'<h3>{e(p["name"])}</h3><p>{e(p["intro"])}</p>' for p in PLACES)
+    page("compare/", "Compare northern lights destinations in Norway", "Which place in Northern Norway is best for the northern lights? Side-by-side comparisons.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><p>All eight places are far enough north for the northern lights. What separates them is weather, darkness and how easy it is to get around.</p><div class="links">{links}</div><h2>Darkness per night</h2><div class="scroll"><table class="grid"><tr><th>Place</th><th>October</th><th>December</th><th>March</th></tr>{rows}</table></div><h2>The places in short</h2>{about}</div></section>', 1, fc)
 
 
 def guide_pages(fc):
@@ -301,7 +319,7 @@ def main():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), OUT)
     for f in os.listdir(os.path.join(ROOT, "static")):
-        if f.startswith("google") and f.endswith(".html"):
+        if (f.startswith("google") and f.endswith(".html")) or f in ("favicon.svg", "og.png"):
             shutil.copy(os.path.join(ROOT, "static", f), OUT)
     urls = [""]
     home(fc)
@@ -324,8 +342,14 @@ def main():
     with open(os.path.join(OUT, "forecast.json"), "w") as f:
         json.dump(fc, f)
     if SITE:
+        # lastmod only where the content really changes every day (front page, place pages and comparisons with tonight's chances)
+        daily = {""} | {p["slug"] + "/" for p in PLACES} | {f"compare/{a}-vs-{b}/" for a, b in COMPARE}
+        today = datetime.now(timezone.utc).date().isoformat()
+        mod = lambda u: f"<lastmod>{today}</lastmod>" if u in daily else ""
+        with open(os.path.join(OUT, "404.html"), "w") as f:
+            f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | {NAME}</title><link rel="stylesheet" href="/style.css?v={CSSV}"></head><body><section><div class="w prose"><h1>Page not found</h1><p>It may have moved.</p><p><a class="btn" href="/">See tonight\'s forecast</a></p></div></section></body></html>')
         with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
-            f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>")
+            f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}/{u}</loc>{mod(u)}</url>" for u in urls) + "</urlset>")
         with open(os.path.join(OUT, "robots.txt"), "w") as f:
             f.write(f"User-agent: *\nAllow: /\nDisallow: /tours.json\nSitemap: {SITE}/sitemap.xml\n")
         with open(os.path.join(OUT, "CNAME"), "w") as f:
