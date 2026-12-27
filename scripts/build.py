@@ -100,7 +100,7 @@ def page(path, title, desc, body, depth, fc):
 {body}
 {bar}
 <dialog id="kpd"><button class="x" id="kpx">Close</button><h2>The Kp scale</h2><p class="k">How strong the northern lights are, from 0 to 9. In Northern Norway you are right under the aurora, so even low numbers can give a show.</p><div class="sc">{''.join(f'<b data-k="{k}" style="background:{COL[lab(80 if k >= 4 else 50 if k >= 2 else 10)]}">{k}</b><span>{t}</span>' for k, t in enumerate(KP))}</div><p class="note">Clear skies and darkness matter as much as Kp.</p></dialog>
-<footer><div class="w">Aurora data: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Weather data: <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0). Forecasts are estimates, not guarantees. <a href="{up}about/">About, affiliate links and privacy</a></div></footer>
+<footer><div class="w"><p style="margin:0 0 10px">We give recommendations and do not sell tours or hotel rooms. Prices, times and availability can change, so always check with the provider before you book. Your booking is an agreement between you and the provider.</p>Aurora data: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Weather data: <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0). Forecasts are estimates, not guarantees. <a href="{up}about/">About, affiliate links and privacy</a></div></footer>
 <script>{{const d=document.getElementById('kpd');document.querySelectorAll('.kp').forEach(b=>b.onclick=()=>{{const k=Math.round(+b.dataset.k);d.querySelectorAll('.sc b').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));d.showModal()}});document.getElementById('kpx').onclick=()=>d.close();const s=document.getElementById('sky');if(s&&matchMedia('(prefers-reduced-motion: reduce)').matches)s.pauseAnimations()}}</script>
 {GYG_JS if 'data-gyg-widget' in body else ''}{TOURS_JS if 'data-place=' in body else ''}
 </body></html>"""
@@ -121,7 +121,7 @@ def tour_cards(p, n=5, widget=None):
     out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}">' + "".join(
             f'<a class="tc tt" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)} in {e(p["name"])}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
             for t, d, q in TOUR_TYPES[:3]) + "</div>"
-    more = " · ".join(f'<a href="{e(u)}" rel="sponsored noopener" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
+    more = " · ".join(f'<a href="{e(u)}" rel="{"noopener" if src == "Booking.com" and not AFFILIATE["booking"] else "sponsored noopener"}" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
     return out + f'<p class="more">{more}</p><p class="note">We may earn a commission from bookings, at no extra cost to you.</p>'
 
 
@@ -301,9 +301,12 @@ def guide_pages(fc):
 def about(fc):
     body = """<section><div class="w prose"><h1>About this site</h1>
 <p>Aurora Tonight Norway combines the aurora forecast from NOAA's Space Weather Prediction Center with cloud forecasts from MET Norway, and updates automatically. The chance shown is our own estimate for the dark hours of the night. Nature does not always follow forecasts.</p>
+<h2>Booking a tour or hotel</h2><p>We help you compare places and nights, but we do not run tours or take bookings. When you book, your agreement is with the booking site or the tour operator. They are responsible for payment, changes, cancellations and the trip itself. Check the price, meeting point, what is included and the cancellation rules before you pay.</p>
+<h2>Forecasts and safety</h2><p>Our chances are estimates. We can't promise that you will see the northern lights, even on a good night. If you go out on your own, check the weather, road conditions and avalanche warnings first, and dress for the cold. You are responsible for your own safety.</p>
 <h2>Affiliate links</h2><p>Some links to tours and hotels are affiliate links. If you book through them, we may earn a small commission at no extra cost to you. It does not affect which places or chances we show.</p>
 <h2>Privacy</h2><p>This site itself sets no cookies and collects no personal data. Tour photos are loaded from Viator, and booking links lead to GetYourGuide, Viator and Booking.com, who have their own privacy policies.</p>
-<h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain).</p></div></section>"""
+<h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain).</p>
+<h2>Found a mistake?</h2><p>Write to us at <a href="mailto:differentsites.post@gmail.com">differentsites.post@gmail.com</a> and we will fix it.</p></div></section>"""
     page("about/", "About Aurora Tonight Norway", "About the data, affiliate links and privacy.", body, 1, fc)
 
 
