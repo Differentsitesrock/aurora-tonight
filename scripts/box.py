@@ -12,9 +12,9 @@ MAX_AGE_H = 24
 EXTRA = [
     {"slug": "kvaloya", "name": "Kvaløya", "lat": 69.63, "lon": 18.40, "page": "tromso"},
     {"slug": "skibotn", "name": "Skibotn", "lat": 69.391, "lon": 20.267, "page": "lyngen"},
-    {"slug": "southern-senja", "name": "southern Senja", "lat": 69.085, "lon": 17.172, "page": "senja"},
+    {"slug": "southern-senja", "name": "South Senja", "lat": 69.085, "lon": 17.172, "page": "senja"},
 ]
-IN = {"kvaloya": ("on Kvaløya", "på Kvaløya"), "senja": ("on Senja", "på Senja"), "southern-senja": ("on southern Senja", "på Sør-Senja")}
+IN = {"kvaloya": ("on Kvaløya", "på Kvaløya"), "senja": ("on Senja", "på Senja"), "southern-senja": ("in South Senja", "på Sør-Senja")}
 TEXT = {
     "en": {"t": "Northern lights {} tonight", "High": "Good chance", "Medium": "Some chance", "Low": "Small chance", "best": "best time",
            "cloud": "cloud cover", "tm": "Tomorrow", "link": "See the full forecast", "near": "See the forecast for {}", "up": "Updated",
