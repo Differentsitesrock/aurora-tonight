@@ -6,6 +6,7 @@ from html import escape as e
 sys.path.insert(0, os.path.dirname(__file__))
 from places import PLACES, AFFILIATE, tour_links
 from tours import fetch_tours
+from box import write_boxes
 from forecast import build_forecast, sun_elevation
 from guides import GUIDES
 
@@ -322,7 +323,7 @@ def main():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "static", "style.css"), OUT)
     for f in os.listdir(os.path.join(ROOT, "static")):
-        if (f.startswith("google") and f.endswith(".html")) or f in ("favicon.svg", "og.png"):
+        if (f.startswith("google") and f.endswith(".html")) or f in ("favicon.svg", "og.png", "outfit.woff2", "outfit-LICENSE.txt"):
             shutil.copy(os.path.join(ROOT, "static", f), OUT)
     urls = [""]
     home(fc)
@@ -340,6 +341,10 @@ def main():
     guide_pages(fc)
     urls += ["guide/"] + [f"guide/{g['slug']}/" for g in GUIDES] + ["about/"]
     about(fc)
+    try:
+        print("Boxes:", write_boxes(OUT, PLACES, fc, SITE or "https://auroratonight.no"))
+    except Exception as ex:  # the box is an extra, the site must be published anyway
+        print("boxes: skipped,", ex)
     with open(os.path.join(OUT, "tours.json"), "w") as f:
         json.dump(TOURS, f)
     with open(os.path.join(OUT, "forecast.json"), "w") as f:

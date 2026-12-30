@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from places import PLACES
+from box import EXTRA
 
 TZ = ZoneInfo("Europe/Oslo")
 UA = "aurora-tonight/1.0 github.com/Differentsitesrock/aurora-tonight"
@@ -110,6 +111,13 @@ def build_forecast():
     for p in PLACES:
         clouds = parse_clouds(get_json(MET_URL.format(lat=p["lat"], lon=p["lon"]), f"met-{p['slug']}.json"))
         result["places"][p["slug"]] = [score_place(p, kp, clouds, d, now - timedelta(hours=1) if i == 0 else None) for i, d in enumerate(days)]
+    result["boxes"] = {}
+    for p in EXTRA:  # only for the hotel box: a failure here must never stop the site
+        try:
+            clouds = parse_clouds(get_json(MET_URL.format(lat=p["lat"], lon=p["lon"]), f"met-{p['slug']}.json"))
+            result["boxes"][p["slug"]] = [score_place(p, kp, clouds, d, now - timedelta(hours=1) if i == 0 else None) for i, d in enumerate(days)]
+        except Exception as ex:
+            print("box: skipped", p["slug"], ex)
     blocks = sorted(t for t in kp if t.hour % 3 == 0 and t >= now.astimezone(timezone.utc) - timedelta(hours=3))[:24]
     result["kp_series"] = [[t.astimezone(TZ).strftime("%a %H"), round(kp[t], 1)] for t in blocks]
     return result
