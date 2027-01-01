@@ -1,13 +1,14 @@
 """Build the static site into dist/. Run: python scripts/build.py"""
 import json, math, os, shutil, sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from html import escape as e
 
 sys.path.insert(0, os.path.dirname(__file__))
-from places import PLACES, AFFILIATE, tour_links
+from places import PLACES, NORWAY, ABROAD, AFFILIATE, tour_links
+from climate import STAY, DAYS, midnight_sun, polar_night, kp_needed, dark_hours, YEARS
 from tours import fetch_tours
 from box import write_boxes
-from forecast import build_forecast, sun_elevation
+from forecast import build_forecast
 from guides import GUIDES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +22,8 @@ TOURS = {}
 GYG_JS = f'<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="{AFFILIATE["getyourguide"]}"></script>'
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 SEASON = ["y", "y", "y", "m", "", "", "", "m", "y", "y", "y", "y"]
+GAP = "at least two hours in a row with gaps in the clouds between 18:00 and 02:00"
+CREDIT = 'Cloud data: NASA POWER, from satellites.'
 KP = ["Quiet. A faint glow on the northern horizon is possible.", "Weak. Pale arcs on a dark, clear night.",
       "Fair. Often visible from Tromsø and Alta.", "Good. Clear arcs overhead, some movement.",
       "Strong. Bright, moving curtains are likely.", "Storm (G1). Colours and fast motion, visible across Norway.",
@@ -30,7 +33,7 @@ COAST = [[67, 13.8], [67.3, 14.3], [67.9, 15], [68.1, 13], [68.4, 14.6], [68.5, 
          [69.8, 18.5], [70, 19.5], [70.2, 20.5], [70, 21.5], [70.3, 22.5], [70.6, 23.5], [71, 24.5], [71.1, 25.8], [70.9, 27],
          [71.1, 28], [70.7, 29.5], [70.3, 31], [69.8, 30.8], [69.4, 28.9], [69.9, 27.4], [69.5, 25.8], [68.6, 24.9], [69, 23],
          [69.3, 21], [69.06, 20.55], [68.4, 18.1], [68, 17.9], [67.5, 16.3], [67, 15.8]]
-COMPARE = [("tromso", "alta"), ("tromso", "lofoten"), ("alta", "kirkenes"), ("lofoten", "senja"), ("tromso", "lyngen")]
+COMPARE = [("tromso", "rovaniemi"), ("tromso", "abisko"), ("tromso", "reykjavik"), ("abisko", "rovaniemi"), ("tromso", "alta"), ("tromso", "lofoten"), ("alta", "kirkenes"), ("lofoten", "senja"), ("tromso", "lyngen")]
 FAQ = [("Can I see the northern lights tonight?", "It depends on three things: aurora activity, darkness and clear skies. The grid on this page combines all three for every place and is updated several times a day."),
        ("Do I need a tour to see the northern lights?", "No, but it helps. Guides drive to wherever the sky is clear, often 1 to 3 hours away, which makes the difference on cloudy nights."),
        ("What Kp do I need in Northern Norway?", "Very little. Tromsø, Alta and the rest of Northern Norway sit under the aurora oval, so Kp 1 to 3 is often enough when the sky is clear and dark."),
@@ -48,14 +51,8 @@ def day_name(iso, i): return ["Tonight", "Tomorrow"][i] if i < 2 else date.fromi
 def kp_btn(kp, text=None): return f'<button class="kp" data-k="{kp}">{text or f"Kp {kp:g}"}</button>'
 
 
-def dark_hours(lat, lon, month):
-    """Hours with sun below -10 degrees on the 15th of the month (approximate)."""
-    t0 = datetime(2027, month, 15, tzinfo=timezone.utc)
-    return sum(1 for h in range(0, 24 * 4) if sun_elevation(lat, lon, t0 + timedelta(minutes=15 * h)) < -10) / 4
-
-
 def ranked(fc, i):
-    rows = [(p, fc["places"][p["slug"]][i]) for p in PLACES if fc["places"][p["slug"]][i]]
+    rows = [(p, fc["places"][p["slug"]][i]) for p in NORWAY if fc["places"][p["slug"]][i]]
     return sorted(rows, key=lambda r: -r[1]["score"])
 
 
@@ -79,7 +76,7 @@ def breadcrumbs(path):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 
 
-def page(path, title, desc, body, depth, fc):
+def page(path, title, desc, body, depth, fc, place=None, summer=False):
     up = "../" * depth
     canon = f'<link rel="canonical" href="{SITE}/{path}">' if SITE else ""
     seo = ""
@@ -89,8 +86,13 @@ def page(path, title, desc, body, depth, fc):
                f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     bp, bn = best(fc, 0)
-    bar = (f'<div class="bar2"><div class="w"><span><b>Best tonight: {e(bp["name"])}</b> · {bn["label"] if bn else "Low"} chance</span>'
-           f'<a class="btn" href="{e(tour_links(bp)[0][2])}" rel="sponsored noopener" target="_blank">Book a tour</a></div></div>')
+    say, link = f'<b>Best tonight: {e(bp["name"])}</b> · {bn["label"] if bn else "Low"} chance', tour_links(bp)[0][2]
+    if place:  # on a place's own pages the bar is about that place
+        pn = fc["places"][place["slug"]][0]
+        say = f'<b>{e(place["name"])} tonight</b> · {pn["label"]} chance' if pn and not summer else f'<b>{e(place["name"])}</b> · tours and trips'
+        link = gyg_url("summer tours " + place["name"]) if summer else tour_links(place)[0][2]
+    bar = (f'<div class="bar2"><div class="w"><span>{say}</span>'
+           f'<a class="btn" href="{e(link)}" rel="sponsored noopener" target="_blank">Book a tour</a></div></div>')
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{canon}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{seo}
@@ -116,12 +118,37 @@ TOUR_TYPES = [("Northern lights chase", "A guide drives you to clear skies, ofte
               ("Aurora camp and dinner", "Wait for the lights by a campfire or in a Sami lavvu, with a warm meal. Good for families and cold nights.", "northern lights camp dinner")]
 
 
+TOUR_LOCAL = {"reykjavik": TOUR_TYPES[:2] + [("Northern lights by boat", "Leave the city lights behind from the old harbour. Warm overalls are usually lent out on board.", "northern lights boat cruise")]}
+SUMMER_TYPES = [("Midnight sun trip", "An evening on the water or up on a viewpoint, while the sun stays above the horizon.", "midnight sun tour"),
+                ("Fjord and wildlife boat trip", "Sea eagles, seals and steep mountains, in a small boat or on a larger ship.", "fjord wildlife boat tour"),
+                ("Guided hike or kayak trip", "It is light all night, so you can start late and take your time.", "summer hiking kayaking tour")]
+SUMMER_LOCAL = {
+    "abisko": [("Midnight sun hike", "Walk in the mountains around lake Torneträsk while it is light all night.", "midnight sun hike"),
+               ("Abisko National Park with a guide", "Birch forest, a deep river canyon and the start of the Kungsleden trail.", "national park tour"),
+               ("Kiruna day trip", "The mining town that is being moved, and Sami culture nearby.", "kiruna summer tour")],
+    "rovaniemi": [("Midnight sun river trip", "A late evening on the river, by boat or canoe.", "midnight sun river cruise"),
+                  ("Arctic forest hike", "Short walks over hills and bogs with a guide who knows the plants and animals.", "summer hiking nature"),
+                  ("Husky and reindeer farms", "Meet the animals without the snow. Good with children.", "summer husky reindeer farm")],
+    "reykjavik": [("Whale watching", "Boats leave from the old harbour, a short walk from the centre.", "whale watching"),
+                  ("Golden Circle", "Geysers, the Gullfoss waterfall and Thingvellir in one day.", "golden circle day trip"),
+                  ("South coast waterfalls and beaches", "A long day in summer light that never quite ends.", "south coast day trip")]}
+
+
+def summer_cards(p, n=5):
+    """Tours for the light months. Viator cards are filled from /tours.json ("<place>-summer"), as in tour_cards."""
+    out = f'<div class="tcs" data-place="{p["slug"]}-summer" data-n="{n}">' + "".join(
+            f'<a class="tc tt sun" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
+            for t, d, q in SUMMER_LOCAL.get(p["slug"], SUMMER_TYPES)) + "</div>"
+    return (out + f'<p class="more"><a href="{e(gyg_url("summer tours " + p["name"]))}" rel="sponsored noopener" target="_blank">All summer tours on GetYourGuide</a></p>'
+            '<p class="note">We may earn a commission from bookings, at no extra cost to you.</p>')
+
+
 def tour_cards(p, n=5, widget=None):
     """3 tours. Viator cards are filled in the browser from /tours.json (Viator content must not be indexed).
     Until there is Viator data, show 3 dark tour-type cards that link to GetYourGuide."""
     out = f'<div class="tcs" data-place="{p["slug"]}" data-n="{n}">' + "".join(
             f'<a class="tc tt" href="{e(gyg_url(q + " " + p["name"]))}" rel="sponsored noopener" target="_blank"><i></i><div><h3>{e(t)} in {e(p["name"])}</h3><p class="k">{e(d)}</p><span class="btn">See tours and prices</span></div></a>'
-            for t, d, q in TOUR_TYPES[:3]) + "</div>"
+            for t, d, q in TOUR_LOCAL.get(p["slug"], TOUR_TYPES)) + "</div>"
     more = " · ".join(f'<a href="{e(u)}" rel="{"noopener" if src == "Booking.com" and not AFFILIATE["booking"] else "sponsored noopener"}" target="_blank">{e(t if src == "Booking.com" else "All tours on " + src)}</a>' for src, t, u in tour_links(p))
     return out + f'<p class="more">{more}</p><p class="note">We may earn a commission from bookings, at no extra cost to you.</p>'
 
@@ -211,9 +238,18 @@ def map_svg(rows, up):
 def hero(fc, p, n, h1, crumb, cta_href, up_grid=""):
     stats = (f'<div class="stats"><div><strong style="color:{COL[n["label"]]}">{n["label"]}</strong>chance</div>'
              f'<div><strong>Kp {n["kp"]:g}</strong>{kp_btn(n["kp"], "what is this?")}</div>'
-             f'<div><strong>{n["cloud"]}%</strong>cloud tonight</div><div><strong>{n["best_time"]}</strong>best hour</div></div>') if n else ""
+             f'<div><strong>{n["cloud"]}%</strong>cloud tonight</div><div><strong>{n["best_time"]}</strong>best hour{", local time" if "country" in p else ""}</div></div>') if n else ""
     return (f'<div class="hero">{HERO}<div class="w t"><p class="k">{crumb}Updated {e(fc["updated"])} Norwegian time</p><h1>{e(h1)}</h1>{stats}'
-            f'<div class="ctas"><a class="btn" href="#tours">See aurora tours in {e(p["name"])}</a><a class="btn s" href="{up_grid}#grid">Where is the best chance the next nights?</a></div></div></div>')
+            f'<div class="ctas"><a class="btn" href="#tours">See aurora tours in {e(p["name"])}</a><a class="btn s" href="{up_grid}#grid">{"Compare with Northern Norway tonight" if "country" in p else "Where is the best chance the next nights?"}</a></div></div></div>')
+
+
+def abroad_strip(fc):
+    """Tonight in the places outside Norway, under the Norwegian grid."""
+    cells = ""
+    for p in ABROAD:
+        n = fc["places"][p["slug"]][0]
+        cells += f'<a href="{p["slug"]}/">{e(p["name"])}, {p["country"]}{": " + n["label"].lower() + " chance" if n else ""}</a>'
+    return f'<h3 style="margin:24px 0 8px">Tonight outside Norway</h3><div class="links">{cells}</div>'
 
 
 def home(fc):
@@ -223,9 +259,9 @@ def home(fc):
     others = "".join(f'<a href="{x["slug"]}/#tours">Tours in {e(x["name"])}</a>' for x, _ in ranked(fc, 0) if x is not p)
     body = (hero(fc, p, n, h1, "", "")
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2><p class="k">Guides drive to wherever the sky is clear. On a cloudy night that is what decides whether you see the lights.</p>{tour_cards(p)}<div class="links">{others}</div></div></section>'
-            + f'<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights</h2><p style="max-width:70ch">{summary(fc)}</p>{grid(fc, "")}</div></section>'
+            + f'<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights</h2><p style="max-width:70ch">{summary(fc)}</p>{grid(fc, "")}{abroad_strip(fc)}</div></section>'
             + f'<section id="map"><div class="w"><h2>Explore the map</h2><p class="k">The brighter the glow, the better your chances tonight. Tap a place for details.</p>{map_svg(ranked(fc, 0) or ranked(fc, 1), "")}</div></section>'
-            + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="tromso/january/">Month-by-month guides</a></p></div></section>'
+            + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="guide/best-time/">Best time to go, month by month</a></p></div></section>'
             + f'<section id="guide"><div class="w prose"><h2>Questions visitors ask</h2>{faq_html(FAQ)}</div></section>')
     page("", "Northern lights tonight in Norway: where to see them", "Where to see the northern lights tonight in Northern Norway. Tromsø, Alta, Lofoten and more ranked by aurora activity and cloud cover, with tours to book.", body, 0, fc)
 
@@ -234,7 +270,8 @@ def place_page(p, fc):
     ns = fc["places"][p["slug"]]
     n = ns[0]
     nights = "".join(f'<div class="c"><p class="k">{day_name(iso, i)}</p><div class="big" style="color:{COL[x["label"]]}">{x["label"]}</div><p class="k">{x["sky"]}, Kp up to {x["kp"]:g}</p></div>' for i, (iso, x) in enumerate(zip(fc["nights"], ns)) if x)
-    mlinks = "".join(f'<a href="{m.lower()}/">{m}</a>' for i, m in enumerate(MONTHS) if SEASON[i])
+    mlinks = "".join(f'<a href="{m.lower()}/">{m}{"" if SEASON[i] else " (light nights)"}</a>' for i, m in enumerate(MONTHS))
+    vs = "".join(f'<a href="../compare/{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE if p["slug"] in (a, b))
     faq = [(f"Can I see the northern lights in {p['name']} tonight?", f"Tonight's chance in {p['name']} is {n['label'].lower() if n else 'unknown'}. It combines aurora activity with the cloud forecast for the dark hours and is updated several times a day."),
            (f"What is the best time to see the aurora in {p['name']}?", "Between about 21:00 and 01:00 on dark, clear nights from late September to late March."),
            (f"Do I need a tour in {p['name']}?", "Not always, but guides drive to clear skies, which often decides whether you see anything on a cloudy night.")]
@@ -242,30 +279,72 @@ def place_page(p, fc):
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
             + (f'<section class="alt"><div class="w"><h2>Tonight hour by hour</h2><p class="k">Top row: cloud cover (dark means clear). Bottom row: aurora chance.</p>{hour_grid(n)}</div></section>' if n and n["hours"] else "")
             + f'<section><div class="w"><h2>Next nights in {e(p["name"])}</h2><div class="cards">{nights}</div></div></section>'
-            + f'<section class="alt"><div class="w prose"><h2>About aurora watching in {e(p["name"])}</h2><p>{e(p["intro"])}</p><h2>{e(p["name"])} month by month</h2><div class="links">{mlinks}</div></div></section>'
+            + f'<section class="alt"><div class="w prose"><h2>About aurora watching in {e(p["name"])}</h2><p>{e(p["intro"])}</p><h2>{e(p["name"])} month by month</h2><div class="links">{mlinks}</div>{"<h2>Compare</h2><div class=links>" + vs + "</div>" if vs else ""}</div></section>'
             + f'<section><div class="w prose"><h2>Questions about {e(p["name"])}</h2>{faq_html(faq)}</div></section>')
-    page(f"{p['slug']}/", f"Northern lights in {p['name']} tonight: aurora forecast and tours", f"Will you see the northern lights in {p['name']} tonight? Hour-by-hour aurora chances from activity and cloud cover, plus tours to book.", body, 1, fc)
+    page(f"{p['slug']}/", f"Northern lights in {p['name']} tonight: aurora forecast and tours", f"Will you see the northern lights in {p['name']} tonight? Hour-by-hour aurora chances from activity and cloud cover, plus tours to book.", body, 1, fc, place=p)
+
+
+def dm(d):
+    return f"{d.day} {MONTHS[d.month - 1]}"
+
+
+def month_links(p, i):
+    return ('<section><div class="w prose"><h2>Other months in ' + e(p["name"]) + '</h2><div class="links">'
+            + "".join(f'<a href="../{MONTHS[j].lower()}/">{MONTHS[j]}</a>' for j in range(12) if j != i) + '</div></div></section>')
+
+
+def summer_page(p, i, fc):
+    """May, June and July: too light for the aurora, so the page answers that first and then shows what to do instead."""
+    m, ms, name = MONTHS[i], midnight_sun(p), p["name"]
+    first, last = date(2027, i + 1, 1), date(2027, i + 1, DAYS[i])
+    if not ms or ms[0] > last or ms[1] < first:
+        instead, stat = "Light nights", "Light all night"
+        sun = (f"The sun sets for a few hours, but it never gets properly dark in {name} in {m}." if ms else
+               f"{name} is too far south for the midnight sun, but in {m} it never gets properly dark. The sky stays blue or golden between sunset and sunrise.")
+    else:
+        instead, stat = "Midnight sun", f"{dm(ms[0])} to {dm(ms[1])}"
+        sun = (f"The sun does not set at all in {name} in {m}." if ms[0] <= first and ms[1] >= last else
+               f"From about {dm(ms[0])} the sun stays up all night in {name}. Before that the nights are short and bright." if ms[0] > first else
+               f"Until about {dm(ms[1])} the sun stays up all night in {name}. After that it dips below the horizon, but the nights are still bright.")
+        sun += " You need an open view to the north to see it at midnight; mountains can hide it."
+    q = [(f"Can you see the northern lights in {name} in {m}?", f"No. The aurora is still up there, but the sky is too light to see it. The dark nights come back from late August."),
+         (f"When should I come for the northern lights in {name}?", "Between late September and late March, when the nights are long and dark.")]
+    if ms:
+        q.append((f"When is the midnight sun in {name}?", f"From about {dm(ms[0])} to {dm(ms[1])}, with an open view to the north."))
+    body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">{e(name)}</a></p><h1>Northern lights in {e(name)} in {m}? {instead} instead</h1>'
+            f'<div class="stats"><div><strong style="color:{COL["Low"]}">No</strong>northern lights</div><div><strong>{stat}</strong>{"midnight sun" if instead == "Midnight sun" else "in " + m}</div></div>'
+            f'<p>{m} is too light for the northern lights in {e(name)}. {e(sun)}</p>'
+            f'<p>Coming for the aurora? Plan for late September to late March instead. <a href="../../guide/best-time/">See the best time, month by month</a>.</p></div></section>'
+            + f'<section id="tours" class="alt"><div class="w"><h2>What to do in {e(name)} in {m}</h2><p class="k">Tours and trips that make the most of the light.</p>{summer_cards(p)}</div></section>'
+            + f'<section><div class="w prose"><h2>Questions about {e(name)} in {m}</h2>{faq_html(q)}</div></section>' + month_links(p, i))
+    page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {name} in {m}? {instead} instead", f"{m} is too light for the northern lights in {name}. {'Midnight sun dates' if ms else 'What the light is like'}, and the best tours and trips to do instead.", body, 2, fc, place=p, summer=True)
 
 
 def month_page(p, i, fc):
+    if not SEASON[i]:
+        return summer_page(p, i, fc)
     m = MONTHS[i]
     dh = dark_hours(p["lat"], p["lon"], i + 1)
     if SEASON[i] == "y":
         verdict = f"{m} is a good month for the northern lights in {p['name']}. You get about {dh:.0f} hours of proper darkness each night, so the aurora has plenty of time to show."
-    elif SEASON[i] == "m":
-        verdict = f"{m} is the edge of the season in {p['name']}. With roughly {dh:.0f} dark hours a night the window is short, but late evenings can still give a show."
     else:
-        verdict = f"{m} is too light for the northern lights in {p['name']}. The sky barely gets dark ({dh:.0f} dark hours), so plan your trip between late September and late March instead."
-    extra = {0: "January has long, cold nights and often stable winter weather.", 1: "February brings returning daylight for sightseeing and still long, dark nights.", 2: "March offers more daylight, snow-covered landscapes and strong activity around the equinox.",
-             8: "September has autumn colours and mild nights, and activity is often high around the equinox.", 9: "October nights get long quickly, and the weather is often changeable.", 10: "November is dark and quiet, with fewer tourists.", 11: "December has polar night in much of the north and festive towns, but also short daylight for other activities."}.get(i, "")
-    others = "".join(f'<a href="../{MONTHS[j].lower()}/">{MONTHS[j]}</a>' for j in range(12) if j != i and SEASON[j])
+        verdict = f"{m} is the edge of the season in {p['name']}. With roughly {dh:.0f} dark hours a night the window is short, but late evenings can still give a show."
+    extra = {0: "January has long, cold nights.", 1: "February brings returning daylight for sightseeing and still long, dark nights.", 2: "March offers more daylight and still dark evenings, and activity is often higher around the equinox.",
+             8: "September has autumn colours and milder nights, and activity is often higher around the equinox.", 9: "October nights get long quickly, and the weather is often changeable.", 10: "November is dark and quiet, with fewer tourists.",
+             11: "The sun does not rise in the middle of December, so it can be dark enough for aurora from late afternoon." if polar_night(p) else "December days are very short, so book daytime activities early in the day."}.get(i, "")
+    nights = (f" In our comparison of {YEARS}, about {STAY['3']['avg'] * 100:.0f} % of three-night winter stays got an evening with gaps in the clouds, and {STAY['5']['avg'] * 100:.0f} % of five-night stays." if STAY else "")
     body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">{e(p["name"])}</a></p><h1>Northern lights in {e(p["name"])} in {m}</h1>'
-            f'<div class="stats"><div><strong>{dh:.0f} h</strong>darkness per night</div><div><strong style="color:{COL["High" if SEASON[i] == "y" else "Medium" if SEASON[i] else "Low"]}">{"Good" if SEASON[i] == "y" else "Short" if SEASON[i] else "Too light"}</strong>season</div></div>'
+            f'<div class="stats"><div><strong>{dh:.0f} h</strong>darkness per night</div><div><strong style="color:{COL["High" if SEASON[i] == "y" else "Medium"]}">{"Good" if SEASON[i] == "y" else "Short"}</strong>season</div></div>'
             f'<p>{e(verdict)} {e(extra)}</p><p>{e(p["intro"])}</p>'
-            f'<p>Weather decides most nights. Plan three or four nights if you can, and check <a href="../">the live forecast for {e(p["name"])}</a> each afternoon.</p></div></section>'
-            + f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours in {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
-            + f'<section><div class="w prose"><h2>Other months in {e(p["name"])}</h2><div class="links">{others}</div></div></section>')
-    page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {p['name']} in {m}: chances and tours", f"Can you see the northern lights in {p['name']} in {m}? Dark hours per night, what to expect and aurora tours to book.", body, 2, fc)
+            f'<p>Weather decides most nights, so plan several.{nights} Check <a href="../">the live forecast for {e(p["name"])}</a> each afternoon. <a href="../../guide/best-time/">Compare all months</a>.</p></div></section>'
+            + f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours in {e(p["name"])}</h2>{tour_cards(p)}</div></section>' + month_links(p, i))
+    page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {p['name']} in {m}: chances and tours", f"Can you see the northern lights in {p['name']} in {m}? Dark hours per night, what to expect and aurora tours to book.", body, 2, fc, place=p)
+
+
+TAKE = {("tromso", "rovaniemi"): "<b>Choose Tromsø if the northern lights are the reason for the trip.</b> It sits closer to the aurora oval, so weaker nights still count, and guides can drive inland for clear skies. <b>Choose Rovaniemi if you travel with children</b> or want snow activities, Santa Claus Village and glass igloos in one place, with the lights as a bonus.",
+        ("tromso", "abisko"): "<b>Choose Abisko for the sky, Tromsø for everything else.</b> Abisko is tiny, dark and sheltered by mountains. Tromsø has far more tours, hotels, restaurants and flights. You can do both: the railway from Narvik to Kiruna stops in Abisko, and Narvik can be reached by bus from Tromsø.",
+        ("tromso", "reykjavik"): "<b>Choose Tromsø if the northern lights are the main goal.</b> It needs less activity and has longer dark nights in winter. <b>Choose Reykjavik if you want a mixed trip</b> with waterfalls, hot springs and the Golden Circle by day, and the lights as an evening extra.",
+        ("abisko", "rovaniemi"): "<b>Choose Abisko for the best odds under a dark sky.</b> It is closer to the aurora oval and sheltered from coastal clouds, but there is little else to do after dark. <b>Choose Rovaniemi for an easier trip</b> with more hotels, flights and family activities."}
 
 
 def compare_page(a, b, fc):
@@ -276,19 +355,61 @@ def compare_page(a, b, fc):
     if na and nb:
         w = A if na["score"] >= nb["score"] else B
         tonight = f'<div class="take"><p style="margin:0">Tonight: <b>{e(A["name"])}</b> {na["label"].lower()} chance ({na["sky"].lower()}), <b>{e(B["name"])}</b> {nb["label"].lower()} chance ({nb["sky"].lower()}). Right now <b>{e(w["name"])}</b> is the better bet.</p></div>'
-    body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">Compare</a></p><h1>{e(A["name"])} or {e(B["name"])} for the northern lights?</h1>{tonight}'
-            f'<h2>{e(A["name"])}</h2><p>{e(A["intro"])}</p><h2>{e(B["name"])}</h2><p>{e(B["intro"])}</p>'
+    take = TAKE.get((a, b), "Both lie under the aurora oval, so activity is rarely the problem. The weather is. Pick the place that fits the rest of your trip, stay several nights, and use a guided chase on cloudy evenings.")
+    ka, kb = kp_needed(A), kp_needed(B)
+    kp = (f"Under a clear, dark sky both usually need about Kp {ka} for a fair chance." if ka == kb else
+          f"Under a clear, dark sky {e(A['name'])} usually needs about Kp {ka} for a fair chance, {e(B['name'])} about Kp {kb}.") + " That is our own estimate."
+    body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">Compare</a></p><h1>{e(A["name"])} or {e(B["name"])} for the northern lights?</h1>'
+            f'<p>{take}</p>{tonight}'
             f'<h2>Darkness per night</h2><div class="scroll"><table class="grid txt"><tr><th>Month</th><th>{e(A["name"])}</th><th>{e(B["name"])}</th></tr>{rows}</table></div>'
-            f'<h2>Our take</h2><p>Both lie under the aurora oval, so activity is rarely the problem. The weather is. Pick the place that fits the rest of your trip, stay several nights, and use a guided chase on cloudy evenings. Check <a href="../../#grid">the three-night grid</a> before you book.</p></div></section>'
-            + f'<section class="alt"><div class="w"><h2>Tours in {e(A["name"])}</h2>{tour_cards(A)}<h2 style="margin-top:28px">Tours in {e(B["name"])}</h2>{tour_cards(B)}</div></section>')
-    page(f"compare/{a}-vs-{b}/", f"{A['name']} or {B['name']} for the northern lights?", f"{A['name']} vs {B['name']} for seeing the aurora: darkness, weather, tonight's chances and tours.", body, 2, fc)
+            f'<h2>How strong must the aurora be?</h2><p>{kp}</p>'
+            f'<h2>{e(A["name"])}</h2><p>{e(A["intro"])} <a href="../../{a}/">Tonight in {e(A["name"])}</a></p><h2>{e(B["name"])}</h2><p>{e(B["intro"])} <a href="../../{b}/">Tonight in {e(B["name"])}</a></p></div></section>'
+            + f'<section id="tours" class="alt"><div class="w"><h2>Tours in {e(A["name"])}</h2>{tour_cards(A)}<h2 style="margin-top:28px">Tours in {e(B["name"])}</h2>{tour_cards(B)}</div></section>')
+    page(f"compare/{a}-vs-{b}/", f"{A['name']} or {B['name']} for the northern lights?", f"{A['name']} vs {B['name']} for seeing the aurora: darkness, how strong the aurora must be, tonight's chances and tours.", body, 2, fc)
 
 
 def compare_index(fc):
     links = "".join(f'<a href="{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE)
-    rows = "".join(f'<tr><td><a href="../{p["slug"]}/">{e(p["name"])}</a></td><td>{dark_hours(p["lat"], p["lon"], 10):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 12):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 3):.0f} h</td></tr>' for p in PLACES)
+    rows = "".join(f'<tr><td><a href="../{p["slug"]}/">{e(p["name"])}</a>{", " + p["country"] if "country" in p else ""}</td><td>{dark_hours(p["lat"], p["lon"], 10):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 12):.0f} h</td><td>{dark_hours(p["lat"], p["lon"], 3):.0f} h</td><td>Kp {kp_needed(p)}</td></tr>' for p in PLACES)
     about = "".join(f'<h3>{e(p["name"])}</h3><p>{e(p["intro"])}</p>' for p in PLACES)
-    page("compare/", "Compare northern lights destinations in Norway", "Which place in Northern Norway is best for the northern lights? Side-by-side comparisons.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><p>All eight places are far enough north for the northern lights. What separates them is the weather and how easy it is to get around. Darkness is almost the same everywhere.</p><div class="links">{links}</div><h2>Darkness per night</h2><div class="scroll"><table class="grid txt"><tr><th>Place</th><th>October</th><th>December</th><th>March</th></tr>{rows}</table></div><h2>The places in short</h2>{about}</div></section>', 1, fc)
+    page("compare/", "Where to see the northern lights: compare places", "Norway, Sweden, Finland or Iceland for the northern lights? Side-by-side comparisons of darkness and how strong the aurora must be.", f'<section><div class="w prose"><h1>Compare aurora destinations</h1><p>All these places are far enough north for the northern lights. What separates them is the weather, how strong the aurora has to be, and how easy it is to get around.</p><div class="links">{links}</div><h2>Darkness and aurora strength</h2><div class="scroll"><table class="grid txt"><tr><th>Place</th><th>October</th><th>December</th><th>March</th><th>Aurora needed</th></tr>{rows}</table></div><p class="note">Hours of proper darkness per night. Aurora needed: the Kp that usually gives a fair chance under a clear sky, our own estimate.</p><h2>The places in short</h2>{about}</div></section>', 1, fc)
+
+
+GOOD = {7: "The first dark nights come late in the month.", 8: "Mild evenings, autumn colours and no snow in the way. Activity is often higher around the equinox.",
+        9: "Nights get long quickly. Roads are mostly still easy to drive.", 10: "Few tourists. In Tromsø the sun goes away late in the month.",
+        11: "No sun in Tromsø, so it is dark from the afternoon. Book early for Christmas.", 0: "The sun comes back to Tromsø in the middle of the month.",
+        1: "Daylight for snow activities, and the evenings are still long and dark.", 2: "Sunny days, snow and dark evenings. Activity is often higher around the equinox.",
+        3: "Only the first half works. After that the nights are too light."}
+ORDER = [7, 8, 9, 10, 11, 0, 1, 2, 3]
+WINTER = [9, 10, 11, 0, 1, 2]
+
+
+def best_time(g, fc):
+    """The main guide. Numbers come from climate.py, so text and tables can never disagree."""
+    T = BY["tromso"]
+    rows = "".join(f'<tr><td><a href="../../tromso/{MONTHS[i].lower()}/">{MONTHS[i]}</a></td><td>{f"{dh:.0f} h" if (dh := dark_hours(T["lat"], T["lon"], i + 1)) >= 1 else "too light"}</td><td>{GOOD[i]}</td></tr>' for i in ORDER)
+    nights = ""
+    if STAY:
+        nights = ('<h2>How many nights do you need?</h2><p>Clouds are the real obstacle, and they come and go. We went through 20 winters of satellite data for the places on this site and counted how many stays got at least one evening with gaps in the clouds.</p>'
+                  '<div class="scroll"><table class="grid txt"><tr><th>Length of stay</th><th>Stays with a chance to see the sky</th></tr>'
+                  + "".join(f'<tr><td>{n} night{"s" if n > 1 else ""}</td><td>{STAY[str(n)]["avg"] * 100:.0f} % ({STAY[str(n)]["low"] * 100:.0f} to {STAY[str(n)]["high"] * 100:.0f} % depending on the place)</td></tr>' for n in (1, 3, 5, 7))
+                  + f'</table></div><p class="note">October to March, {YEARS}, evenings with {GAP}. {CREDIT} The aurora must also be active, and a guide who drives to clearer skies improves the odds.</p>')
+    near = sorted(PLACES, key=lambda p: (kp_needed(p), PLACES.index(p)))
+    where = ('<h2>Where should you go?</h2><p>The further from the aurora oval, the stronger the aurora must be before you see it. Inland places sheltered by mountains, such as Abisko and Alta, tend to have clearer skies than the coast.</p>'
+             '<ul>' + "".join(f'<li><b>Kp {k}</b> is usually enough in ' + ", ".join(f'<a href="../../{p["slug"]}/">{e(p["name"])}</a>' for p in near if kp_needed(p) == k) + '.</li>' for k in sorted({kp_needed(p) for p in near}))
+             + '</ul><p class="note">That is for a fair chance under a clear, dark sky, and it is our own estimate. <a href="../kp-index/">What does Kp mean?</a></p>')
+    qs = [("What is the best month to see the northern lights in Norway?", g["month"]),
+          ("What time of night are the northern lights most active?", "Usually between 20:00 and 02:00 in Northern Norway, but they can appear at any time when it is dark."),
+          ("Can you see the northern lights in Norway in summer?", "No. From late April to mid August the nights are too light in Northern Norway. You get the midnight sun instead."),
+          ("Is a full moon bad for the northern lights?", "It can hide weak aurora. Strong displays show well anyway, and moonlight lights up the landscape in photos.")]
+    vs = "".join(f'<a href="../../compare/{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE[:4])
+    body = (f'<section><div class="w prose"><p class="crumb"><a href="../">Guide</a></p><h1>{e(g["title"])}</h1><div class="take"><p style="margin:0"><b>Short answer:</b> {g["short"]}</p></div>'
+            f'<h2>Month by month</h2><div class="scroll"><table class="grid txt"><tr><th>Month</th><th>Darkness</th><th>Good to know</th></tr>{rows}</table></div>'
+            '<p class="note">Darkness per night in the middle of the month in Tromsø.</p></div></section>'
+            f'<section id="tours" class="alt"><div class="w"><h2>Aurora tours from Tromsø</h2><p class="k">The widest choice of tours in Northern Norway. Guides drive to wherever the sky is clear.</p>{tour_cards(T)}</div></section>'
+            f'<section><div class="w prose">{nights}{where}{g["html"]}<h2>Norway, Sweden, Finland or Iceland?</h2><div class="links">{vs}</div><h2>Questions visitors ask</h2>{faq_html(qs)}'
+            f'<p class="note">{g["sources"]}</p></div></section>')
+    page("guide/best-time/", g["head"], g["desc"], body, 2, fc)
 
 
 def guide_pages(fc):
@@ -296,6 +417,9 @@ def guide_pages(fc):
     cmp = "".join(f'<a href="../compare/{a}-vs-{b}/">{BY[a]["name"]} or {BY[b]["name"]}</a>' for a, b in COMPARE)
     page("guide/", "Northern lights guide for Northern Norway", "Practical guides for seeing the northern lights in Norway.", f'<section><div class="w"><h1>Northern lights guide</h1><div class="cards">{cards}</div><h2 style="margin-top:28px">Compare destinations</h2><div class="links">{cmp}</div></div></section>', 1, fc)
     for g in GUIDES:
+        if g["slug"] == "best-time":
+            best_time(g, fc)
+            continue
         page(f"guide/{g['slug']}/", g["title"], g["desc"], f'<section><div class="w prose"><p class="crumb"><a href="../">Guide</a></p><h1>{e(g["title"])}</h1>{g["html"]}</div></section>', 2, fc)
 
 
@@ -306,7 +430,7 @@ def about(fc):
 <h2>Forecasts and safety</h2><p>Our chances are estimates. We can't promise that you will see the northern lights, even on a good night. If you go out on your own, check the weather, road conditions and avalanche warnings first, and dress for the cold. You are responsible for your own safety.</p>
 <h2>Affiliate links</h2><p>Some links to tours and hotels are affiliate links. If you book through them, we may earn a small commission at no extra cost to you. It does not affect which places or chances we show.</p>
 <h2>Privacy</h2><p>This site itself sets no cookies and collects no personal data. Tour photos are loaded from Viator, and booking links lead to GetYourGuide, Viator and Booking.com, who have their own privacy policies.</p>
-<h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain).</p>
+<h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain). Cloud history from the NASA POWER project (CERES SYN1deg), for the years 2005 to 2024.</p>
 <h2>Found a mistake?</h2><p>Write to us at <a href="mailto:differentsites.post@gmail.com">differentsites.post@gmail.com</a> and we will fix it.</p></div></section>"""
     page("about/", "About Aurora Tonight Norway", "About the data, affiliate links and privacy.", body, 1, fc)
 
@@ -342,7 +466,7 @@ def main():
     urls += ["guide/"] + [f"guide/{g['slug']}/" for g in GUIDES] + ["about/"]
     about(fc)
     try:
-        print("Boxes:", write_boxes(OUT, PLACES, fc, SITE or "https://auroratonight.no"))
+        print("Boxes:", write_boxes(OUT, NORWAY, fc, SITE or "https://auroratonight.no"))
     except Exception as ex:  # the box is an extra, the site must be published anyway
         print("boxes: skipped,", ex)
     with open(os.path.join(OUT, "tours.json"), "w") as f:

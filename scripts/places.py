@@ -15,7 +15,17 @@ PLACES = [
      "intro": "Kirkenes lies far east, near the Russian and Finnish borders. Winters are cold and often dry, with good chances of clear skies, and many trips combine aurora with snowmobile or husky rides."},
     {"slug": "bodo", "name": "Bodø", "lat": 67.28, "lon": 14.4,
      "intro": "Bodø is the gateway to Lofoten and sits a little further south than the other places here, so it needs slightly stronger activity. On a good night the aurora is easy to see from the coast just outside town."},
+    # Outside Norway. `tz` = local time on the page. `auroral_lat` = the latitude in Scandinavia with the same distance
+    # to the aurora oval (corrected geomagnetic latitude, AACGM 2025): Iceland sits far closer to the oval than its map position says.
+    {"slug": "abisko", "name": "Abisko", "lat": 68.35, "lon": 18.83, "country": "Sweden", "tz": "Europe/Stockholm",
+     "intro": "Abisko is a small village by lake Torneträsk in Swedish Lapland. Mountains along the Norwegian border block much of the moist air from the sea, so the sky often opens here when the coast is cloudy. Locals call it the blue hole. Many tours start in Kiruna, the nearest town."},
+    {"slug": "rovaniemi", "name": "Rovaniemi", "lat": 66.5, "lon": 25.73, "country": "Finland", "tz": "Europe/Helsinki",
+     "intro": "Rovaniemi is the main town in Finnish Lapland and lies right by the Arctic Circle. It is further from the aurora oval than Tromsø and Abisko, so it needs somewhat stronger activity. In return it is easy to reach and has plenty to do on cloudy days. Get away from the town lights, or join a tour that does."},
+    {"slug": "reykjavik", "name": "Reykjavik", "lat": 64.15, "lon": -21.94, "country": "Iceland", "tz": "Atlantic/Reykjavik", "auroral_lat": 66.8,
+     "intro": "Iceland lies far south of Tromsø on the map, but close to the aurora oval, so Reykjavik gets northern lights on ordinary nights. City lights and fast-changing weather are the main obstacles. Grótta lighthouse is the easiest dark spot near the centre, and tours drive out to clearer skies."},
 ]
+NORWAY = [p for p in PLACES if "country" not in p]
+ABROAD = [p for p in PLACES if "country" in p]
 
 # Affiliate ids go here once the partner programs are approved. Empty means plain links.
 AFFILIATE = {"getyourguide": "LNJPLGB", "viator": "P00339132", "booking": ""}

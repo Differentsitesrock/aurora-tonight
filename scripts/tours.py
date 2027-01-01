@@ -47,7 +47,11 @@ def _url(u):
 
 
 MATCH = {"tromso": ["tromso", "tromsø"], "alta": ["alta"], "lofoten": ["lofoten", "svolvaer", "svolvær", "leknes", "reine"],
-         "senja": ["senja", "finnsnes"], "lyngen": ["lyngen"], "narvik": ["narvik"], "kirkenes": ["kirkenes"], "bodo": ["bodo", "bodø"]}
+         "senja": ["senja", "finnsnes"], "lyngen": ["lyngen"], "narvik": ["narvik"], "kirkenes": ["kirkenes"], "bodo": ["bodo", "bodø"],
+         "abisko": ["abisko", "kiruna"], "rovaniemi": ["rovaniemi"], "reykjavik": ["reykjavik", "reykjavík"]}
+# Summer tours (shown May to July, when it is too light for the aurora).
+SUMMER_YES = ("midnight sun", "kayak", "fjord", "boat", "cruise", "hik", "whale", "puffin", "eagle", "wildlife", "fishing", "sailing", "rib ", "canoe", "e-bike", "sightseeing", "national park", "golden circle", "summer")
+SUMMER_NO = ("northern light", "aurora", "winter", "snow", "husky", "dog sled", "dogsled", "sledding", "reindeer sle", "ice fishing", "ice floating", "christmas", "polar night", "airport", "transfer")
 
 
 def _local(t, slug):
@@ -86,6 +90,24 @@ def _fetch(place, term=None):
         return json.load(r)
 
 
+def summer_ok(t):
+    s = t["title"].lower()
+    return any(w in s for w in SUMMER_YES) and not any(w in s for w in SUMMER_NO)
+
+
+def fetch_summer(p):
+    """Midnight sun tours first, then boat trips, hikes and wildlife in the same place."""
+    ts, seen = [], set()
+    for term in (f"midnight sun {p['name']}", f"{p['name']} summer"):
+        for t in _parse(_fetch(p, term)):
+            if _local(t, p["slug"]) and summer_ok(t) and t["url"] not in seen:
+                seen.add(t["url"])
+                ts.append(t)
+        if len(ts) >= 6:
+            break
+    return sorted(ts, key=lambda t: "midnight sun" not in t["title"].lower())[:6]
+
+
 def fetch_tours(places):
     if not KEY and not FIXTURES:
         print("tours: no VIATOR_API_KEY, using links only")
@@ -103,6 +125,11 @@ def fetch_tours(places):
             body = ex.read().decode(errors="replace")[:300] if hasattr(ex, "read") else ""
             print("tours:", p["slug"], type(ex).__name__, str(ex)[:200], body, file=sys.stderr)
             res[p["slug"]] = []
+        try:
+            res[p["slug"] + "-summer"] = fetch_summer(p)
+        except Exception as ex:
+            print("tours: summer", p["slug"], type(ex).__name__, str(ex)[:200], file=sys.stderr)
+            res[p["slug"] + "-summer"] = []
     print("tours:", {k: len(v) for k, v in res.items()})
     return res
 

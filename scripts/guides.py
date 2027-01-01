@@ -5,11 +5,15 @@ GUIDES = [
 <h2>Why low numbers work up here</h2><p>Tromsø, Alta and the rest of Northern Norway lie under the auroral oval, the ring around the magnetic pole where the aurora is most common. That means you can often see the lights at Kp 1 to 3, numbers that would show nothing further south.</p>
 <h2>Kp is not everything</h2><p>Clouds block the view no matter how strong the activity is, and the sky must be dark. That is why this site combines Kp with cloud cover for each place, hour by hour.</p>
 <h2>How far ahead can it be forecast?</h2><p>Kp forecasts reach about three days ahead and are most reliable for the next few hours. Treat anything beyond tomorrow as a rough guide.</p>"""},
-    {"slug": "best-time", "title": "Best time to see the northern lights in Norway",
-     "desc": "Which months and which hours of the night give you the best chances.",
-     "html": """<h2>Season</h2><p>In Northern Norway the aurora season runs from about late September to late March. Outside that window the nights are too light, and from late May to late July the sun does not set at all.</p>
-<h2>Time of night</h2><p>Activity often peaks between 21:00 and 01:00 local time, but the lights can appear any time it is dark. Go out early and give it a few hours.</p>
-<h2>Give yourself several nights</h2><p>Weather is the biggest risk. Staying three or four nights, and being willing to drive to clearer skies, makes a much bigger difference than picking the perfect date.</p>"""},
+    {"slug": "best-time", "title": "Best time to see the northern lights in Norway", "head": "Best time to see the northern lights in Norway, by month",
+     "desc": "Which month, which hours and how many nights you need to see the northern lights in Norway, based on dark hours and 20 winters of cloud data.",
+     "short": "Come between late September and late March, stay at least four nights, and be outside between 20:00 and 02:00. Pick February or March if you also want daylight and snow, and late September or October for milder weather.",
+     "month": "There is no clear winner. Every month from October to March is dark enough, and clouds are common in all of them. February and March also give you daylight and snow, while late September and October are milder.",
+     "html": """<h2>What time of night?</h2><p>Be outside between about 20:00 and 02:00. The lights can appear at any time when it is dark, often in bursts of a few minutes with long breaks between. Give it a few hours, and look north first.</p>
+<h2>Are some months stronger?</h2><p>A little. Magnetic storms are more common around the equinoxes in March and September than in midsummer and midwinter. In Northern Norway this matters less than further south, because you can see the aurora on ordinary nights too. Clear skies matter more than the month.</p>
+<h2>Does the moon matter?</h2><p>A bright moon can outshine weak aurora. It does not ruin a trip: strong displays show well, and the light helps you see the landscape. If you can choose freely, pick days away from the full moon.</p>
+<h2>Are 2027 and 2028 good years?</h2><p>The sun was at its most active in 2024 and 2025, and activity is now going down. Strong magnetic storms still happen in the years after the peak. This far north the aurora shows every winter, also in quiet years.</p>""",
+     "sources": 'Sources: <a href="https://site.uit.no/spaceweather/?p=3498">UiT The Arctic University of Norway</a> (time of night, moon), <a href="https://www.metoffice.gov.uk/blog/2026/does-moving-towards-solar-minimum-mean-less-space-weather">Met Office</a> (solar cycle), <a href="https://www.space.com/aurora-equinox-earth-magnetism-russell-mcpherron">Space.com</a> (equinox).'},
     {"slug": "photography", "title": "How to photograph the northern lights",
      "desc": "Simple settings for phones and cameras, and how to keep your gear working in the cold.",
      "html": """<h2>With a phone</h2><p>Use night mode, turn off the flash, and rest the phone on something steady or a small tripod. Hold still for the full exposure, usually a few seconds.</p>

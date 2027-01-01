@@ -1,0 +1,27 @@
+{
+ "years": "2005 to 2024",
+ "source": "NASA POWER CLOUD_AMT (CERES SYN1deg)",
+ "limit": 70,
+ "stay": {
+  "1": {
+   "avg": 0.354,
+   "low": 0.277,
+   "high": 0.43
+  },
+  "3": {
+   "avg": 0.66,
+   "low": 0.532,
+   "high": 0.758
+  },
+  "5": {
+   "avg": 0.806,
+   "low": 0.681,
+   "high": 0.897
+  },
+  "7": {
+   "avg": 0.885,
+   "low": 0.78,
+   "high": 0.955
+  }
+ }
+}

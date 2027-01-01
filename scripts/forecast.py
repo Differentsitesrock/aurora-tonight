@@ -62,9 +62,9 @@ def kp_factor(kp, lat):
     return max(0.05, min(1.0, (eff + 1) / 5))
 
 
-def night_hours(day):
+def night_hours(day, tz=TZ):
     """Local hours 17:00 to 03:00 belonging to the evening of `day`."""
-    start = datetime(day.year, day.month, day.day, 17, tzinfo=TZ)
+    start = datetime(day.year, day.month, day.day, 17, tzinfo=tz)
     return [start + timedelta(hours=h) for h in range(11)]
 
 
@@ -78,7 +78,8 @@ def sky_text(cloud):
 
 def score_place(place, kp, clouds, day, after=None):
     hours = []
-    for lt in night_hours(day):
+    tz = ZoneInfo(place["tz"]) if "tz" in place else TZ
+    for lt in night_hours(day, tz):
         ut = lt.astimezone(timezone.utc)
         if after and lt < after:
             continue
@@ -90,7 +91,7 @@ def score_place(place, kp, clouds, day, after=None):
         if k is None:
             continue
         c = clouds[ut]
-        s = round(kp_factor(k, place["lat"]) * (1 - c / 100) * 100)
+        s = round(kp_factor(k, place.get("auroral_lat", place["lat"])) * (1 - c / 100) * 100)
         hours.append({"t": lt.strftime("%H:%M"), "kp": round(k, 1), "cloud": round(c), "score": s})
     if not hours:
         return None

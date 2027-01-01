@@ -1,0 +1,45 @@
+"""Checks the built site in dist/. Run after: SITE_URL=https://auroratonight.no FIXTURES=tests/fixtures python3 scripts/build.py"""
+import os, re, sys
+from datetime import date
+sys.path.insert(0, "scripts")
+from places import PLACES, NORWAY, ABROAD
+from climate import midnight_sun, kp_needed
+from tours import summer_ok
+OUT, bad = "dist", []
+pages = {}
+for d, _, fs in os.walk(OUT):
+    for f in fs:
+        if f == "index.html" and "/box" not in d:
+            pages[os.path.relpath(d, OUT).replace(".", "") if d != OUT else ""] = open(os.path.join(d, f), encoding="utf-8").read()
+for path, h in pages.items():
+    text = re.sub(r"<(script|style).*?</\1>", "", h, flags=re.S)
+    if re.search(r">\s*(None|nan)\b|\{[a-z_]+\[|\{e\(", text): bad.append((path, "leftover code or None"))
+    t = re.search(r"<title>(.*?)</title>", h).group(1)
+    if len(t) > 70: bad.append((path, "long title", t))
+    for href in re.findall(r'href="([^"#?]+)[^"]*"', text):
+        if re.match(r"https?:|mailto:", href): continue
+        full = os.path.normpath(os.path.join(OUT, href.lstrip("/")) if href.startswith("/") else os.path.join(OUT, path, href))
+        if not (os.path.isfile(full) or os.path.isfile(os.path.join(full, "index.html"))): bad.append((path, "dead link", href))
+    for u in re.findall(r'href="(https://www\.(?:getyourguide|viator)\.com[^"]*)"', text):
+        if "LNJPLGB" not in u and "P00339132" not in u: bad.append((path, "no partner id", u))
+for u in re.findall(r"<loc>https://auroratonight.no/(.*?)</loc>", open(OUT + "/sitemap.xml").read()):
+    if u.strip("/") not in pages: bad.append(("sitemap", u))
+# Light months: answer "no" and never offer aurora tours. Dark months: aurora tours.
+for p in PLACES:
+    for m in ("may", "june", "july"):
+        h = pages[f"{p['slug']}/{m}"]
+        if f'data-place="{p["slug"]}-summer"' not in h or "See aurora tours" in h: bad.append((p["slug"], m, "summer page"))
+    if f'data-place="{p["slug"]}"' not in pages[f"{p['slug']}/january"]: bad.append((p["slug"], "january"))
+# Same midnight sun dates as timeanddate.com (via arcticnorway.com, read 1 Jan 2027)
+for slug, a, b in (("tromso", (5, 18), (7, 25)), ("alta", (5, 17), (7, 26)), ("lofoten", (5, 25), (7, 18)), ("narvik", (5, 24), (7, 19)), ("bodo", (5, 31), (7, 12))):
+    p = next(x for x in PLACES if x["slug"] == slug)
+    if midnight_sun(p) != (date(2027, *a), date(2027, *b)): bad.append((slug, midnight_sun(p)))
+kp = {p["slug"]: kp_needed(p) for p in PLACES}
+if not kp["tromso"] <= kp["abisko"] <= kp["reykjavik"] <= kp["rovaniemi"]: bad.append(kp)
+for t, ok in (("Midnight Sun Fjord Cruise", True), ("Northern Lights Cruise", False), ("Husky Sledding in the fjords", False), ("Airport transfer Tromsø", False), ("Whale Watching by RIB", True)):
+    if summer_ok({"title": t}) != ok: bad.append(("summer filter", t))
+if any(p["name"] in re.search(r'id="grid".*?</table>', pages[""], re.S).group(0) for p in ABROAD): bad.append("place outside Norway in the Norwegian grid")
+if "Sami" in pages["reykjavik"]: bad.append("Sami camp in Iceland")
+print(len(pages), "pages checked,", len(bad), "problems")
+for b in bad[:30]: print(" ", b)
+sys.exit(bool(bad))

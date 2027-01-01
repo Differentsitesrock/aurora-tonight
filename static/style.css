@@ -104,6 +104,7 @@ section.alt .tc{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){#mp .oval{animation:none}}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}.ctas .btn.s{background:#050b15aa;backdrop-filter:blur(4px)}
 .tc.tt i{display:block;aspect-ratio:3/1;background:linear-gradient(160deg,#8a7cff55,#5cf2a6aa 60%,#0a1220);}
+.tc.tt.sun i{background:linear-gradient(175deg,#3c5f93,#f2a65a 62%,#f7d08a 70%,#1d3a5c 71%,#0a1a30)}
 .tcs{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 @media(min-width:1100px){.tcs{grid-template-columns:repeat(5,minmax(0,1fr))}.tcs:not(:has(.tc:not(.tt))){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.tcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}.tcs .tc{flex:0 0 80%;scroll-snap-align:start}

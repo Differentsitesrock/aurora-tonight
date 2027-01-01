@@ -19,3 +19,6 @@ for p in PLACES:
     res = [{"productCode": f"{i}X", "title": t, "images": [{"variants": [{"width": 480, "height": 320, "url": img}]}], "reviews": {"totalReviews": 40 + 97 * i, "combinedAverageRating": 4.9 - i * .1},
             "duration": {"fixedDurationInMinutes": 240 + 60 * i}, "pricing": {"summary": {"fromPrice": 109 + 20 * i}, "currency": "EUR"}, "productUrl": f"https://www.viator.com/tours/x/{i}?pid=P00339132&mcid=42383&medium=api"} for i, t in enumerate(names)]
     json.dump({"products": {"results": res}}, open(f"{out}/viator-{p['slug']}.json", "w"))
+    summer = ["Midnight Sun Cruise", "Sea Eagle Boat Safari", "Northern Lights Chase", "Guided Summer Hike", "Husky Sledding"]
+    res = [{**res[0], "title": f"{t} in {p['name']}", "productUrl": f"https://www.viator.com/tours/{p['name']}/s{i}?pid=P00339132"} for i, t in enumerate(summer)]
+    json.dump({"products": {"results": res}}, open(f"{out}/viator-{p['slug']}-2.json", "w"))
