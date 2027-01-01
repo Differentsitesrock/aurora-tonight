@@ -4,12 +4,13 @@ Needs env VIATOR_API_KEY (GitHub secret). Without it, or on any error, returns {
 the site falls back to plain search links + the GetYourGuide widget.
 FIXTURES=<dir> reads <dir>/viator-<slug>.json instead of calling the API.
 """
-import json, os, sys, urllib.request
+import json, os, sys, time, urllib.request
 from places import AFFILIATE
 
 API = os.environ.get("VIATOR_API", "https://api.viator.com/partner") + "/search/freetext"
 KEY = os.environ.get("VIATOR_API_KEY", "").strip()
 FIXTURES = os.environ.get("FIXTURES")
+LIVE = "https://auroratonight.no"
 
 
 def _img(product):
@@ -138,16 +139,27 @@ def fetch_tours(places):
     return res
 
 
+def live_tours(site=LIVE, max_hours=72):
+    """The tours the live site shows now ({} when they are missing or too old to trust the prices)."""
+    req = urllib.request.Request(site + "/tours.json", headers={"User-Agent": "auroratonight.no build"})
+    d = json.load(urllib.request.urlopen(req, timeout=20))
+    return d if d and time.time() - d.get("_at", 0) < max_hours * 3600 else {}
+
+
 if __name__ == "__main__":
-    # Run by .github/workflows/tours.yml once a day: python scripts/tours.py data/tours.json
-    import time
+    # Run by .github/workflows/tours.yml: writes the file only when the live site's tours are over 12 h old
     sys.path.insert(0, os.path.dirname(__file__))
     from places import PLACES
     out = sys.argv[1]
-    if os.path.exists(out) and time.time() - os.path.getmtime(out) < 20 * 3600 and "--force" not in sys.argv:
+    try:
+        live = live_tours(max_hours=12)
+    except Exception as ex:
+        print("tours: live file not read,", ex)
+        live = {}
+    if live and "--force" not in sys.argv:
         print("tours: fresh enough, skipping")
         sys.exit(0)
     res = fetch_tours(PLACES)
     if res and any(res.values()):
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
+        json.dump({**res, "_at": int(time.time())}, open(out, "w"), ensure_ascii=False)

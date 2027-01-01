@@ -6,7 +6,7 @@ from html import escape as e
 sys.path.insert(0, os.path.dirname(__file__))
 from places import PLACES, NORWAY, ABROAD, AFFILIATE, tour_links
 from climate import STAY, DAYS, midnight_sun, polar_night, kp_needed, dark_hours, YEARS
-from tours import fetch_tours
+from tours import fetch_tours, live_tours, FIXTURES, LIVE
 from box import write_boxes
 from forecast import build_forecast
 from guides import GUIDES
@@ -103,7 +103,7 @@ def page(path, title, desc, body, depth, fc, place=None, summer=False):
 {body}
 {bar}
 <dialog id="kpd"><button class="x" id="kpx">Close</button><h2>The Kp scale</h2><p class="k">How strong the northern lights are, from 0 to 9. In Northern Norway you are right under the aurora, so even low numbers can give a show.</p><div class="sc">{''.join(f'<b data-k="{k}" style="background:{COL[lab(80 if k >= 4 else 50 if k >= 2 else 10)]}">{k}</b><span>{t}</span>' for k, t in enumerate(KP))}</div><p class="note">Clear skies and darkness matter as much as Kp.</p></dialog>
-<footer><div class="w"><p style="margin:0 0 10px">We give recommendations and do not sell tours or hotel rooms. Prices, times and availability can change, so always check with the provider before you book. Your booking is an agreement between you and the provider.</p>Aurora data: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Weather data: <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0). Forecasts are estimates, not guarantees. <a href="{up}about/">About, affiliate links and privacy</a></div></footer>
+<footer><div class="w"><p style="margin:0 0 10px">We give recommendations and do not sell tours or hotel rooms. Prices, times and availability can change, so always check with the provider before you book. Your booking is an agreement between you and the provider.</p>Aurora data: <a href="https://www.swpc.noaa.gov/">NOAA SWPC</a>. Weather data: <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0). Forecasts are estimates, not guarantees. <a href="{up}about/">About, affiliate links and privacy</a>. <a href="{up}about/#copyright">Copyright complaints</a></div></footer>
 <script>{{const d=document.getElementById('kpd');document.querySelectorAll('.kp').forEach(b=>b.onclick=()=>{{const k=Math.round(+b.dataset.k);d.querySelectorAll('.sc b').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));d.showModal()}});document.getElementById('kpx').onclick=()=>d.close();const s=document.getElementById('sky');if(s&&matchMedia('(prefers-reduced-motion: reduce)').matches)s.pauseAnimations()}}</script>
 {GYG_JS if 'data-gyg-widget' in body else ''}{TOURS_JS if 'data-place=' in body else ''}
 </body></html>"""
@@ -431,15 +431,20 @@ def about(fc):
 <h2>Affiliate links</h2><p>Some links to tours and hotels are affiliate links. If you book through them, we may earn a small commission at no extra cost to you. It does not affect which places or chances we show.</p>
 <h2>Privacy</h2><p>This site itself sets no cookies and collects no personal data. Tour photos are loaded from Viator, and booking links lead to GetYourGuide, Viator and Booking.com, who have their own privacy policies.</p>
 <h2>Data</h2><p>Weather data from MET Norway, licensed under CC BY 4.0. Space weather data from NOAA SWPC (public domain). Cloud history from the NASA POWER project (CERES SYN1deg), for the years 2005 to 2024.</p>
+<h2 id="copyright">Copyright complaints (notice and takedown)</h2><p>Do you believe that something on this site infringes your copyright? Send a written notice to <a href="mailto:differentsites.post@gmail.com">differentsites.post@gmail.com</a>. The notice must include:</p>
+<ul><li>your name, address, phone number and email address</li><li>the work you believe has been infringed</li><li>the address of the page where the material is shown, and what on that page it concerns</li><li>a statement that you believe in good faith that the use is not permitted by the copyright owner, its agent or the law</li><li>a statement that the information in the notice is accurate and, under penalty of perjury, that you are the copyright owner or may act on the owner's behalf</li><li>your physical or electronic signature</li></ul>
+<p>We review every notice and remove or block the material if the claim is valid. If it came from a partner, we pass the notice on to them. Visitors cannot upload anything here. We stop using any source that repeatedly gives us infringing material.</p>
 <h2>Found a mistake?</h2><p>Write to us at <a href="mailto:differentsites.post@gmail.com">differentsites.post@gmail.com</a> and we will fix it.</p></div></section>"""
     page("about/", "About Aurora Tonight Norway", "About the data, affiliate links and privacy.", body, 1, fc)
 
 
 def main():
     fc = build_forecast()
+    # Viator content may only be shown on the site itself (terms B-1.5), so tours are never kept in the repo:
+    # a fresh file from tours.yml, else test fixtures, else what the live site already shows
     tf = os.path.join(ROOT, "data", "tours.json")
     try:
-        TOURS.update(json.load(open(tf)) if os.path.exists(tf) else fetch_tours(PLACES))
+        TOURS.update(json.load(open(tf)) if os.path.exists(tf) else fetch_tours(PLACES) if FIXTURES else live_tours(SITE or LIVE))
     except Exception as ex:
         print("tours: skipped,", ex)
     if os.path.exists(OUT):

@@ -1,30 +1,50 @@
 name: Refresh tours
-# Fetches real tours (photos, prices, reviews) from the Viator Partner API once a day
-# and commits data/tours.json. Runs after each deploy, skips if the file is <20 h old.
+# Fetches real tours (photos, prices, reviews) from the Viator Partner API and publishes the site with them.
+# Runs after each deploy, does nothing if the tours on the live site are under 12 h old.
+# The tours are never committed: Viator content may only be shown on the site itself (partner terms B-1.5 and 3.2).
 on:
   workflow_run:
     workflows: ["Build and deploy"]
     types: [completed]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 jobs:
   tours:
     runs-on: ubuntu-latest
+    outputs:
+      fresh: ${{ steps.fetch.outputs.fresh }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch tours
+        id: fetch
         env:
           VIATOR_API_KEY: ${{ secrets.VIATOR_API_KEY }}
         run: |
           if [ -z "$VIATOR_API_KEY" ]; then echo "No VIATOR_API_KEY secret yet"; exit 0; fi
-          [ -f data/tours.json ] && touch -d "$(git log -1 --format=%cI -- data/tours.json)" data/tours.json
           python3 scripts/tours.py data/tours.json ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-      - name: Commit if changed
-        run: |
-          git config user.name "Aurora Tonight"
-          git config user.email "noreply@github.com"
-          git add data/tours.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -m "Refresh tours from Viator"
-          git push
+          if [ -f data/tours.json ]; then echo "fresh=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Build site with the new tours
+        if: steps.fetch.outputs.fresh == 'yes'
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://auroratonight.no' }}
+        run: python3 scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.fetch.outputs.fresh == 'yes'
+        with:
+          path: dist
+  deploy:
+    needs: tours
+    if: needs.tours.outputs.fresh == 'yes'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
