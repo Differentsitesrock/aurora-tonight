@@ -10,6 +10,7 @@ from tours import fetch_tours, live_tours, FIXTURES, LIVE
 from box import write_boxes
 from forecast import build_forecast
 from guides import GUIDES
+import lofoten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist")
@@ -70,7 +71,7 @@ def faq_html(items):
 def breadcrumbs(path):
     """Breadcrumb data for Google: Home > Tromsø > March."""
     parts, items = path.strip("/").split("/"), [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"}]
-    names = {**{p["slug"]: p["name"] for p in PLACES}, **{f"{a}-vs-{b}": f"{BY[a]['name']} or {BY[b]['name']}" for a, b in COMPARE}, **{g["slug"]: g["title"] for g in GUIDES}}
+    names = {**{p["slug"]: p["name"] for p in PLACES}, **{f"{a}-vs-{b}": f"{BY[a]['name']} or {BY[b]['name']}" for a, b in COMPARE}, **{g["slug"]: g["title"] for g in GUIDES}, **lofoten.NAMES}
     for i, x in enumerate(parts):
         items.append({"@type": "ListItem", "position": i + 2, "name": names.get(x, x.capitalize()), "item": f"{SITE}/{'/'.join(parts[:i + 1])}/"})
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
@@ -99,7 +100,7 @@ def page(path, title, desc, body, depth, fc, place=None, summer=False):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css?v={CSSV}">{GC}</head><body>
-<div class="w"><nav><b><a href="{up}" style="color:inherit;text-decoration:none">{NAME}</a></b><a href="{up}#grid">Where &amp; when</a><a href="{up}#map">Map</a><a href="{up}#tours">Tours</a><a href="{up}guide/">Guide</a></nav></div>
+<div class="w"><nav><b><a href="{up}" style="color:inherit;text-decoration:none">{NAME}</a></b><a href="{up}#grid">Where &amp; when</a><a href="{up}#map">Map</a><a href="{up}#tours">Tours</a><a href="{up}guide/">Guide</a><a href="{up}lofoten/summer/">Summer</a></nav></div>
 {body}
 {bar}
 <dialog id="kpd"><button class="x" id="kpx">Close</button><h2>The Kp scale</h2><p class="k">How strong the northern lights are, from 0 to 9. In Northern Norway you are right under the aurora, so even low numbers can give a show.</p><div class="sc">{''.join(f'<b data-k="{k}" style="background:{COL[lab(80 if k >= 4 else 50 if k >= 2 else 10)]}">{k}</b><span>{t}</span>' for k, t in enumerate(KP))}</div><p class="note">Clear skies and darkness matter as much as Kp.</p></dialog>
@@ -261,7 +262,7 @@ def home(fc):
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2><p class="k">Guides drive to wherever the sky is clear. On a cloudy night that is what decides whether you see the lights.</p>{tour_cards(p)}<div class="links">{others}</div></div></section>'
             + f'<section id="grid" class="alt"><div class="w"><h2>Where and when: next three nights</h2><p style="max-width:70ch">{summary(fc)}</p>{grid(fc, "")}{abroad_strip(fc)}</div></section>'
             + f'<section id="map"><div class="w"><h2>Explore the map</h2><p class="k">The brighter the glow, the better your chances tonight. Tap a place for details.</p>{map_svg(ranked(fc, 0) or ranked(fc, 1), "")}</div></section>'
-            + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="guide/best-time/">Best time to go, month by month</a></p></div></section>'
+            + f'<section class="alt"><div class="w"><h2>When to come</h2>{months_html()}<p class="note">Bright green: dark nights and good season. Pale: possible but short nights. Grey: too light. <a href="guide/best-time/">Best time to go, month by month</a></p><h2 style="margin-top:28px">Coming between May and August?</h2><p class="k">Too light for northern lights, but the midnight sun is out. Start with Lofoten.</p>{lofoten.links("", "lofoten/")}</div></section>'
             + f'<section id="guide"><div class="w prose"><h2>Questions visitors ask</h2>{faq_html(FAQ)}</div></section>')
     page("", "Northern lights tonight in Norway: where to see them", "Where to see the northern lights tonight in Northern Norway. Tromsø, Alta, Lofoten and more ranked by aurora activity and cloud cover, with tours to book.", body, 0, fc)
 
@@ -279,7 +280,7 @@ def place_page(p, fc):
             + f'<section id="tours"><div class="w"><h2>Aurora tours from {e(p["name"])}</h2>{tour_cards(p)}</div></section>'
             + (f'<section class="alt"><div class="w"><h2>Tonight hour by hour</h2><p class="k">Top row: cloud cover (dark means clear). Bottom row: aurora chance.</p>{hour_grid(n)}</div></section>' if n and n["hours"] else "")
             + f'<section><div class="w"><h2>Next nights in {e(p["name"])}</h2><div class="cards">{nights}</div></div></section>'
-            + f'<section class="alt"><div class="w prose"><h2>About aurora watching in {e(p["name"])}</h2><p>{e(p["intro"])}</p><h2>{e(p["name"])} month by month</h2><div class="links">{mlinks}</div>{"<h2>Compare</h2><div class=links>" + vs + "</div>" if vs else ""}</div></section>'
+            + f'<section class="alt"><div class="w prose"><h2>About aurora watching in {e(p["name"])}</h2><p>{e(p["intro"])}</p><h2>{e(p["name"])} month by month</h2><div class="links">{mlinks}</div>{"<h2>Coming in summer?</h2>" + lofoten.links("", "") if p["slug"] == "lofoten" else ""}{"<h2>Compare</h2><div class=links>" + vs + "</div>" if vs else ""}</div></section>'
             + f'<section><div class="w prose"><h2>Questions about {e(p["name"])}</h2>{faq_html(faq)}</div></section>')
     page(f"{p['slug']}/", f"Northern lights in {p['name']} tonight: aurora forecast and tours", f"Will you see the northern lights in {p['name']} tonight? Hour-by-hour aurora chances from activity and cloud cover, plus tours to book.", body, 1, fc, place=p)
 
@@ -291,6 +292,15 @@ def dm(d):
 def month_links(p, i):
     return ('<section><div class="w prose"><h2>Other months in ' + e(p["name"]) + '</h2><div class="links">'
             + "".join(f'<a href="../{MONTHS[j].lower()}/">{MONTHS[j]}</a>' for j in range(12) if j != i) + '</div></div></section>')
+
+
+def lofoten_month(m, i, sun, stat, instead):
+    """Top of the Lofoten pages for May, June and July: the whole month, not only the missing northern lights."""
+    lo, hi, rain = lofoten.WEATHER[i]
+    return (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">Lofoten</a> · <a href="../summer/">Summer</a></p><h1>Lofoten in {m}</h1>'
+            f'<div class="stats"><div><strong>{lo} to {hi} °C</strong>normal low and high</div><div><strong>{stat}</strong>{"midnight sun" if instead == "Midnight sun" else "in " + m}</div><div><strong>{rain} days</strong>with rain</div></div>'
+            f'<p>{lofoten.MONTH[i][1]}</p><p>{e(sun)} That also means no northern lights: they come back in late August.</p>{lofoten.MORE[i]}'
+            f'<h2>Plan the trip</h2>{lofoten.links("", "../")}<p class="note">Temperature and rain: averages for Svolvær 1991 to 2020, <a href="{lofoten.S["clim"][1]}">Climates to Travel</a>. Season: <a href="{lofoten.S["season"][1]}">68 North</a>.</p></div></section>')
 
 
 def summer_page(p, i, fc):
@@ -311,12 +321,17 @@ def summer_page(p, i, fc):
          (f"When should I come for the northern lights in {name}?", "Between late September and late March, when the nights are long and dark.")]
     if ms:
         q.append((f"When is the midnight sun in {name}?", f"From about {dm(ms[0])} to {dm(ms[1])}, with an open view to the north."))
-    body = (f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">{e(name)}</a></p><h1>Northern lights in {e(name)} in {m}? {instead} instead</h1>'
+    body = ((f'<section><div class="w prose"><p class="crumb"><a href="../../">Home</a> · <a href="../">{e(name)}</a></p><h1>Northern lights in {e(name)} in {m}? {instead} instead</h1>'
             f'<div class="stats"><div><strong style="color:{COL["Low"]}">No</strong>northern lights</div><div><strong>{stat}</strong>{"midnight sun" if instead == "Midnight sun" else "in " + m}</div></div>'
             f'<p>{m} is too light for the northern lights in {e(name)}. {e(sun)}</p>'
-            f'<p>Coming for the aurora? Plan for late September to late March instead. <a href="../../guide/best-time/">See the best time, month by month</a>.</p></div></section>'
+            f'<p>Coming for the aurora? Plan for late September to late March instead. <a href="../../guide/best-time/">See the best time, month by month</a>.</p></div></section>' if p["slug"] != "lofoten" else lofoten_month(m, i, sun, stat, instead))
             + f'<section id="tours" class="alt"><div class="w"><h2>What to do in {e(name)} in {m}</h2><p class="k">Tours and trips that make the most of the light.</p>{summer_cards(p)}</div></section>'
             + f'<section><div class="w prose"><h2>Questions about {e(name)} in {m}</h2>{faq_html(q)}</div></section>' + month_links(p, i))
+    if p["slug"] == "lofoten":
+        lo, hi, rain = lofoten.WEATHER[i]
+        q.insert(0, (f"What is the weather like in Lofoten in {m}?", f"Normal temperatures in Svolvær are between {lo} and {hi} °C, and it rains on about {rain} days."))
+        body = body.replace(faq_html(q[1:]), faq_html(q))
+        return page(f"lofoten/{m.lower()}/", f"Lofoten in {m}: weather, light and what to do", f"What to expect in Lofoten in {m}: normal temperatures, {'midnight sun' if instead == 'Midnight sun' else 'light nights'}, crowds, and the best tours and trips.", body, 2, fc, place=p, summer=True)
     page(f"{p['slug']}/{m.lower()}/", f"Northern lights in {name} in {m}? {instead} instead", f"{m} is too light for the northern lights in {name}. {'Midnight sun dates' if ms else 'What the light is like'}, and the best tours and trips to do instead.", body, 2, fc, place=p, summer=True)
 
 
@@ -462,6 +477,7 @@ def main():
         for i in range(12):
             month_page(p, i, fc)
             urls.append(f"{p['slug']}/{MONTHS[i].lower()}/")
+    urls += lofoten.write(page, summer_cards, gyg_url, faq_html, BY["lofoten"], fc)
     compare_index(fc)
     urls.append("compare/")
     for a, b in COMPARE:

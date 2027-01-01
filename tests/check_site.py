@@ -41,6 +41,17 @@ for t, ok in (("Alta Fjord Whale Watching", False), ("From Kiruna: Narvik Fjords
 if not summer_ok({"title": "Whale Watching"}, "reykjavik"): bad.append("whales in Reykjavik")
 if any(p["name"] in re.search(r'id="grid".*?</table>', pages[""], re.S).group(0) for p in ABROAD): bad.append("place outside Norway in the Norwegian grid")
 if "Sami" in pages["reykjavik"]: bad.append("Sami camp in Iceland")
+# Lofoten in summer: every page is there, offers summer tours only, and the light fits the midnight sun dates
+import lofoten
+L = next(p for p in PLACES if p["slug"] == "lofoten")
+for s in lofoten.NAMES:
+    h = pages.get(f"lofoten/{s}", "")
+    if 'data-place="lofoten-summer"' not in h or "See aurora tours" in h or 'data-place="lofoten"' in h: bad.append(("lofoten", s))
+    if "\u2014" in h.split("<script")[0]: bad.append(("lofoten", s, "long dash"))
+for d, up_all_night, dark in ((date(2027, 5, 24), False, False), (date(2027, 5, 25), True, False), (date(2027, 7, 18), True, False), (date(2027, 7, 19), False, False), (date(2027, 8, 15), False, False), (date(2027, 8, 28), False, True)):
+    _, s, k = lofoten.sun_times(L, d)
+    if (s == 0) != up_all_night or (k > 0) != dark: bad.append(("light", d, s, k))
+if "lofoten/summer/" not in open(OUT + "/sitemap.xml").read(): bad.append("lofoten/summer not in the sitemap")
 print(len(pages), "pages checked,", len(bad), "problems")
 for b in bad[:30]: print(" ", b)
 sys.exit(bool(bad))
