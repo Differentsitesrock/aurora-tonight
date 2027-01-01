@@ -3,7 +3,7 @@
 Facts were read on 1 January 2027 from the sources linked at the bottom of each page. Light and midnight sun are
 calculated here. Timetables and prices change, so the text says when a number was checked.
 """
-import json, math, os
+import math, os
 from datetime import date, timedelta
 from html import escape as e
 
@@ -60,45 +60,17 @@ def sun_times(p, d):
         c = (math.sin(math.radians(alt)) - math.sin(la) * math.sin(de)) / (math.cos(la) * math.cos(de))
         return 0 if c <= -1 else (math.pi - math.acos(min(1, c))) * 12 / math.pi
     ms = midnight_sun(p, d.year)
-    return mid, (0 if ms[0] <= d <= ms[1] else max(half(-.833), .15)), half(-10)
+    return mid, (0 if ms[0] <= d <= ms[1] else half(-.833)), half(-10)
 
 
-def light_data(p, year=2027):
-    d, out = date(year, 5, 1), []
-    while d <= date(year, 9, 30):
-        m, s, k = sun_times(p, d)
-        out.append([round(m, 2), round(s, 2), round(k, 2)])
-        d += timedelta(days=1)
-    return out
-
-
-def light_chart(p):
-    """Day, twilight and darkness from May to September. The slider reads out one date."""
-    L = light_data(p)
-    X0, Y0, W, H = 66, 8, 726, 330
-    x = lambda i: round(X0 + i * W / (len(L) - 1), 1)
-    y = lambda t: round(Y0 + (t - 13) * H / 24, 1)
-
-    def shape(k, col):
-        runs, run = [], []
-        for i, r in enumerate(L):
-            if r[k] > 0:
-                run.append((i, r[0], r[k]))
-            elif run:
-                runs.append(run); run = []
-        if run: runs.append(run)
-        return "".join(f'<path fill="{col}" stroke="var(--band)" stroke-width="2" d="M' + "L".join(f"{x(i)} {y(m - h)}" for i, m, h in r) + "L" + "L".join(f"{x(i)} {y(m + h)}" for i, m, h in reversed(r)) + 'Z"/>' for r in runs)
-    starts = [(date(2027, m, 1) - date(2027, 5, 1)).days for m in range(5, 10)]
-    ax = "".join(f'<text x="{x(s) + 4}" y="{Y0 + H + 20}">{n}</text><path d="M{x(s)} {Y0 + H}v6"/>' for s, n in zip(starts, ("May", "June", "July", "August", "September")))
-    ax += "".join(f'<text x="{X0 - 8}" y="{y(t) + 4}" text-anchor="end">{t % 24:02d}:00</text>' for t in (18, 24, 30, 36))
-    return (f'<div class="lt"><div class="ltl"><span><i style="background:#c98500"></i>Sun is up</span><span><i style="background:#5b78c9"></i>Twilight, too light for northern lights</span><span><i style="background:#199e70"></i>Dark enough for northern lights</span></div>'
-            f'<svg id="ltc" viewBox="0 0 800 370" role="img" aria-label="Sun, twilight and darkness in Lofoten from May to September. The same facts are in the table below."><rect x="{X0}" y="{Y0}" width="{W}" height="{H}" fill="#c98500"/>{shape(1, "#5b78c9")}{shape(2, "#199e70")}<g class="ax">{ax}</g><path id="ltm" d="M0 {Y0}v{H}" stroke="#fff" stroke-width="2"/></svg>'
-            f'<label for="ltr">Pick your date</label><input type="range" id="ltr" min="0" max="{len(L) - 1}" value="45"><p class="lto" id="lto" aria-live="polite"></p></div>'
-            f'<script>{{const L={json.dumps(L, separators=(",", ":"))},r=document.getElementById("ltr"),o=document.getElementById("lto"),m=document.getElementById("ltm"),c=document.getElementById("ltc"),X0={X0},W={W},n=L.length-1,'
-            'f=t=>{let q=Math.round((t%24)*12)*5%1440;return String(q/60|0).padStart(2,"0")+":"+String(q%60).padStart(2,"0")},'
-            'u=()=>{const i=+r.value,[a,s,k]=L[i],d=new Date(Date.UTC(2027,4,1+i)).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});'
-            'o.replaceChildren(Object.assign(document.createElement("b"),{textContent:d+": "}),s===0?"midnight sun. The sun is up all night, lowest around "+f(a)+". No northern lights.":"the sun sets around "+f(a-s)+" and rises around "+f(a+s)+". "+(k===0?"The night never gets dark enough for northern lights.":"Dark enough for northern lights from about "+f(a-k)+" to "+f(a+k)+", if the sky is clear."));'
-            'm.setAttribute("transform","translate("+(X0+i*W/n)+" 0)")};r.oninput=u;const g=e=>{const b=c.getBoundingClientRect();r.value=Math.round(((e.clientX-b.left)/b.width*800-X0)/W*n);u()};c.onclick=g;c.onpointermove=e=>{if(e.pointerType==="mouse")g(e)};u()}</script>')
+def light_line(p, year=2027):
+    """One row from May to September: light nights, midnight sun, light nights, northern lights."""
+    ms, first, last = midnight_sun(p, year), date(year, 5, 1), date(year, 9, 30)
+    dark = next(d for d in (ms[1] + timedelta(days=i) for i in range(1, 80)) if sun_times(p, d)[2] > 0)
+    day, dm = timedelta(days=1), lambda d: f"{d.day} {d:%b}"
+    parts = [("", "Light nights", first, ms[0] - day, "The sun sets, but it never gets dark."), ("sun", "Midnight sun", ms[0], ms[1], "The sun is up all night."),
+             ("", "Light nights", ms[1] + day, dark - day, "The sun sets, but it never gets dark."), ("aur", "Northern lights", dark, last, "Dark enough, if the sky is clear. Better every week.")]
+    return '<ol class="ll">' + "".join(f'<li class="{c}" style="--d:{(z - y).days + 1}"><b>{n}</b><span>{dm(y)} to {dm(z)}</span><small>{t}</small></li>' for c, n, y, z, t in parts) + "</ol>"
 
 
 def weather_row(i):
@@ -130,7 +102,7 @@ def write(page, cards, gyg, faq, p, fc):
         tb = f'<section id="tours" class="alt"><div class="w"><h2>{tours}</h2><p class="k">Popular tours in Lofoten with prices and reviews. Check the dates, since many only run part of the summer.</p>{cards(p)}</div></section>'
         crumb = '<a href="../../">Home</a> · <a href="../">Lofoten</a>' + ("" if slug == "summer" else ' · <a href="../summer/">Summer</a>')
         html = (f'<div class="hero sol{"" if slug == "summer" else " sm"}">{HERO}<div class="w t"><p class="k crumb">{crumb}</p><h1>{h1}</h1>'
-                + ('<div class="ctas"><a class="btn" href="#tours">See summer tours</a><a class="btn s" href="#light">What is the light like on my dates?</a></div>' if slug == "summer" else "") + '</div></div>'
+                + ('<div class="ctas"><a class="btn" href="#tours">See summer tours</a><a class="btn s" href="#light">Midnight sun or northern lights?</a></div>' if slug == "summer" else "") + '</div></div>'
                 f'<section><div class="w prose"><div class="take" style="margin-top:0"><p style="margin:0"><b>Short answer:</b> {short}</p></div>{"" if first else body}</div></section>'
                 + tb + (f'<section><div class="w prose">{body}</div></section>' if first else "")
                 + f'<section{"" if not first else " class=alt"}><div class="w prose"><h2>Questions visitors ask</h2>{faq(qs)}<h2>More about Lofoten in summer</h2>{links(slug, "../")}{src(*sources)}</div></section>')
@@ -140,7 +112,7 @@ def write(page, cards, gyg, faq, p, fc):
     put("summer", "Lofoten in summer: when to go and what to do", "When to visit Lofoten between May and September: light, weather and crowds month by month, what to do, and how to get around.",
         "Lofoten in summer",
         f"Come in the first half of June for midnight sun without the biggest crowds, or from late August if you want mild days and a chance of northern lights. The midnight sun lasts from about {sun}. Stay five days if you can.",
-        f'<h2 id="light">What is the light like on your dates?</h2><p>Drag the slider, or point at the chart. Each column is one night.</p>{light_chart(p)}'
+        f'<h2 id="light">Midnight sun or northern lights?</h2><p>You cannot get both on the same trip. Your dates decide.</p>{light_line(p)}'
         '<p class="note">Our own calculation for Svolvær with a flat horizon. Mountains can hide the sun earlier. Norwegian summer time.</p>'
         f'<h2>Month by month</h2>{month_table("../")}'
         '<h2>What to do</h2><ul><li><b>Go out on the water.</b> Trollfjord, sea eagles and kayaking are the classics. <a href="../summer-tours/">Which tour should you pick?</a></li>'
@@ -190,7 +162,7 @@ def write(page, cards, gyg, faq, p, fc):
         '<li><b>Check the clouds to the north.</b> A low bank of cloud over the sea hides the sun even if the sky above you is clear.</li>'
         '<li><b>Dress for autumn.</b> It can be 8 degrees and windy on the beach at midnight.</li>'
         '<li><b>Have your own transport.</b> Buses do not run to these places at night. Without a car, book an evening tour.</li><li><b>Park only where it is allowed,</b> and keep the noise down. People live here.</li></ul>'
-        '<h2>Outside the dates</h2><p>For about two weeks before and after, the sun only dips just below the horizon, and the sky stays orange and pink for hours. That is often just as beautiful. <a href="../summer/#light">See the light on your dates</a>.</p>',
+        '<h2>Outside the dates</h2><p>For about two weeks before and after, the sun only dips just below the horizon, and the sky stays orange and pink for hours. That is often just as beautiful. <a href="../summer/#light">See the whole summer</a>.</p>',
         [("When is the midnight sun in Lofoten?", f"From about {sun} with an open view to the north. The dates vary by a few days between the islands."),
          ("Can you see the midnight sun from Reine?", "Not from the village, because the mountains are in the way. Walk or take the boat to the outer side, or drive to Skagsanden."),
          ("What time is the sun lowest?", "Around 01:00, not midnight, because Norway uses summer time and Lofoten lies west in its time zone.")],

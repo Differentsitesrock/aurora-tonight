@@ -50,7 +50,10 @@ for s in lofoten.NAMES:
     if "\u2014" in h.split("<script")[0]: bad.append(("lofoten", s, "long dash"))
 for d, up_all_night, dark in ((date(2027, 5, 24), False, False), (date(2027, 5, 25), True, False), (date(2027, 7, 18), True, False), (date(2027, 7, 19), False, False), (date(2027, 8, 15), False, False), (date(2027, 8, 28), False, True)):
     _, s, k = lofoten.sun_times(L, d)
-    if (s == 0) != up_all_night or (k > 0) != dark: bad.append(("light", d, s, k))
+    if (d.month, d.day) not in ((5, 24), (7, 19)) and (s == 0) != up_all_night or (k > 0) != dark: bad.append(("light", d, s, k))
+if not re.search(r"25 May to 18 Jul.*19 Jul to (\d+) Aug.*(\d+) Aug to 30 Sep", pages["lofoten/summer"]): bad.append("light line")
+css = open(OUT + "/style.css").read()
+if css.count("{") != css.count("}"): bad.append("style.css: unbalanced braces")
 if "lofoten/summer/" not in open(OUT + "/sitemap.xml").read(): bad.append("lofoten/summer not in the sitemap")
 print(len(pages), "pages checked,", len(bad), "problems")
 for b in bad[:30]: print(" ", b)

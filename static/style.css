@@ -120,11 +120,10 @@ td a[rel~=sponsored]::after{display:block}
 .hero.sol{min-height:min(66vh,600px)}.hero.sol.sm{min-height:min(42vh,340px)}
 .hero.sol.sm h1{font-size:clamp(34px,5vw,54px);max-width:22ch}.hero.sol .t{padding-bottom:32px}
 .prose ul,.prose ol{padding-left:22px}.prose li{margin:8px 0}
-.lt{background:var(--band);border-radius:16px;padding:16px 18px;margin-top:12px}
-.lt svg{width:100%;height:auto;display:block;cursor:crosshair}.lt .ax text{fill:var(--dim);font-size:13px}.lt .ax path{stroke:#ffffff40}
-.ltl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim);margin-bottom:10px}.ltl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.lt label{font-weight:600;display:block;margin-top:10px}.lt input{width:100%;accent-color:var(--a);height:32px;margin:0}.lto{margin:4px 0 0;min-height:3.1em}
-@media(max-width:600px){.lt{padding:14px 12px}.lt .ax text{font-size:19px}.lto{min-height:4.7em}}
 .hero .crumb,.hero .crumb a{color:#eef3f8}
 .grid.st td:not(:first-child){font-size:15px}.grid.st td{border-top:1px solid #ffffff14;border-radius:0;vertical-align:top}.scroll{overflow-x:auto}
 @media(max-width:600px){.grid.st tr:first-child{display:none}.grid.st,.grid.st tbody,.grid.st tr,.grid.st td{display:block}.grid.st tr{border-top:1px solid #ffffff26;padding:10px 0}.grid.st td{border:0;padding:2px 0}.grid.st td:first-child{font-size:17px}}
+.prose .ll{list-style:none;padding:0;margin:14px 0 8px;display:flex;gap:4px}
+.ll li{flex:var(--d) 1 0;margin:0;padding:14px 12px;background:#1c2b45;display:flex;flex-direction:column;gap:4px;line-height:1.3}.ll li:first-child{border-radius:12px 0 0 12px}.ll li:last-child{border-radius:0 12px 12px 0}
+.ll b{font-size:17px}.ll span{font-size:14px}.ll small{font-size:13px}.ll .sun{background:#f6c56f;color:#231603}.ll .aur{background:var(--a);color:#06231a}
+@media(max-width:600px){.prose .ll{flex-direction:column}.ll li{flex:none}.ll li:first-child{border-radius:12px 12px 0 0}.ll li:last-child{border-radius:0 0 12px 12px}}
