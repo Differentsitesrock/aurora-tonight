@@ -36,8 +36,9 @@ for slug, a, b in (("tromso", (5, 18), (7, 25)), ("alta", (5, 17), (7, 26)), ("l
     if midnight_sun(p) != (date(2027, *a), date(2027, *b)): bad.append((slug, midnight_sun(p)))
 kp = {p["slug"]: kp_needed(p) for p in PLACES}
 if not kp["tromso"] <= kp["abisko"] <= kp["reykjavik"] <= kp["rovaniemi"]: bad.append(kp)
-for t, ok in (("Midnight Sun Fjord Cruise", True), ("Northern Lights Cruise", False), ("Husky Sledding in the fjords", False), ("Airport transfer Tromsø", False), ("Whale Watching by RIB", True)):
-    if summer_ok({"title": t}) != ok: bad.append(("summer filter", t))
+for t, ok in (("Alta Fjord Whale Watching", False), ("From Kiruna: Narvik Fjords Day Trip", False), ("Midnight Sun Fjord Cruise", True), ("Northern Lights Cruise", False), ("Husky Sledding in the fjords", False), ("Airport transfer Tromsø", False), ("Sea Eagle RIB Safari", True)):
+    if summer_ok({"title": t}, "narvik") != ok: bad.append(("summer filter", t))
+if not summer_ok({"title": "Whale Watching"}, "reykjavik"): bad.append("whales in Reykjavik")
 if any(p["name"] in re.search(r'id="grid".*?</table>', pages[""], re.S).group(0) for p in ABROAD): bad.append("place outside Norway in the Norwegian grid")
 if "Sami" in pages["reykjavik"]: bad.append("Sami camp in Iceland")
 print(len(pages), "pages checked,", len(bad), "problems")

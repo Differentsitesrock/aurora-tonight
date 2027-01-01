@@ -90,8 +90,12 @@ def _fetch(place, term=None):
         return json.load(r)
 
 
-def summer_ok(t):
+def summer_ok(t, slug):
     s = t["title"].lower()
+    if "whale" in s and slug != "reykjavik":  # whale season in Northern Norway is November to January
+        return False
+    if s.startswith("from ") and ":" in s and not any(w in s.split(":")[0] for w in MATCH.get(slug, [slug])):
+        return False  # "From Kiruna: Narvik Fjords" does not start in Narvik
     return any(w in s for w in SUMMER_YES) and not any(w in s for w in SUMMER_NO)
 
 
@@ -100,7 +104,7 @@ def fetch_summer(p):
     ts, seen = [], set()
     for term in (f"midnight sun {p['name']}", f"{p['name']} summer"):
         for t in _parse(_fetch(p, term)):
-            if _local(t, p["slug"]) and summer_ok(t) and t["url"] not in seen:
+            if _local(t, p["slug"]) and summer_ok(t, p["slug"]) and t["url"] not in seen:
                 seen.add(t["url"])
                 ts.append(t)
         if len(ts) >= 6:
